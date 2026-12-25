@@ -2,18 +2,20 @@
 
 Reproducibility package and manuscript for:
 
-> **Enumeration, Predecessor Multiplicity, Second Moments, and Universal Overlap Structure of Reverse-and-Add Images**
-> Parth Goyal (Version 2.6.1, December 2026)
+> **Enumeration, Predecessor Multiplicity, Second Moments, and Universal Overlap Structure of Reverse-and-Add Images**  
+> Parth Goyal (Version 2.6.2, December 26, 2026)
 
-Pure Python 3.11+ standard-library verification — zero external packages required.
+Pure Python 3.10+ standard-library verification — zero external packages required.
 
 ## Contents
 
 - `paper/Paper_A.pdf` — compiled manuscript (25 pp., 0 TeX warnings)
 - `paper/main.tex`, `paper/appendices_generated.tex` — LaTeX source
-- `LITERATURE_AUDIT.md` — supplementary literature audit separating directly inspected primary sources from inaccessible/uninspected leads (not ruled out as prior work)
-- `verification/verify_paper_a.py` — consolidated verification suite (Lemma 2.2, Theorems 3.1–6.2, Corollary 4.3, Propositions 6.1, 6.3, and 7.1)
-- `verification/verify_cayley_hamilton_small_b.py` — exact `16b`-step Cayley–Hamilton proof check for `b = 2, 3, 4, 5, 6`
+- `paper/MirrorAdd_Originality_Review.pdf` / `.tex` — separate editorial review note assessing prior literature (Griswold 1996/1999, Barker 2017, Dumitru 2026) and journal rules
+- `LITERATURE_AUDIT.md` — supplementary literature audit log separating directly inspected primary sources from inaccessible/uninspected leads (including live `oeis.org/A218836` confirmation)
+- `verification/verify.py` — primary v2.6.2 verifier (checks Tables 1–6, direct digit reversals for `b = 2..10, L = 1..6`, decimal paired sums `L = 1..10`, overlaps & cross recurrences through `L = 220` for `b = 2..35` and `L = 56` for `b = 36..116`, interpolation nodes, binary `O_2(x)` identity, root bracket, and Barker's decimal numerator)
+- `verification/verify_paper_a.py` — additional consolidated suite covering `S_b(x)`/`C_b(x)`, `P_7` annihilation, and `16b`-step Cayley–Hamilton checks
+- `verification/verify_cayley_hamilton_small_b.py` — exact `16b`-step Cayley–Hamilton residual check for `b = 2, 3, 4, 5, 6`
 - `verification/generate_small_base_ogf_certs.py` — pure-integer Faddeev–LeVerrier rational OGF certificates for `b = 3, 4, 5, 6`
 - `verification/verify_barker_a190481_corollary.py` — exact polynomial proof of Colin Barker's (2017) empirical generating function for OEIS `A190481`
 - `certificates/` — machine-readable JSON proof certificates (`t4_and_t2_certificate.json`, `small_base_ogf_certificates.json`, `barker_a190481_corollary_cert.json`, `binary_order7_certificate.json`)
@@ -21,15 +23,22 @@ Pure Python 3.11+ standard-library verification — zero external packages requi
 ## Quick Verification
 
 ```bash
+python verification/verify.py
 python verification/verify_paper_a.py
-python verification/verify_cayley_hamilton_small_b.py
-python verification/generate_small_base_ogf_certs.py
-python verification/verify_barker_a190481_corollary.py
 ```
+
+*(Run without `-O` so assertions remain enabled. Note: `verification/verify.py` only adds a fallback lookup for `../paper/appendices_generated.tex` relative to the v2.6.2 release archive; all math and checks are verbatim.)*
+
+## Changelog — v2.6.2 (fixing v2.6.1)
+
+- Corrected all 5 branch-count rows (`L = 6..10`) in Table 5 (`s_10`, `c_10`), where v2.6.1 had equal-and-opposite errors leaving the union unchanged.
+- Credited R. E. Griswold's 1996/1999 *Versum* series (`Versum03`, `Versum06`, `Versum07`, `Versum08`) and proved his leading-digit recurrence conjecture `V(L)` in Section 8.
+- Added Appendix D: exact binary overlap generating function `O_2(x)` and Rouché's-theorem proof that $\alpha_2 \approx 1.5386013322 < \sqrt{3}$.
+- Clarified binary carry initialization `(0,0,0,1,0)`, middle-digit test, both dominant poles $\pm 1/\alpha$ of `O_even(x)`, and explicit finite interpolation/residual stopping bounds (`55` bases per parity in Theorem 6.2; `32` consecutive residuals in Proposition 6.3).
 
 ## Notes
 
 - All scripts use relative paths only and depend solely on the Python standard library.
 - This repository contains only the one-step reverse-and-add image manuscript (`Paper A`) and its verification artifacts.
 - Theorems have not been formally machine-checked in Lean 4.
-- AI assistance disclosure is included in the manuscript.
+- AI assistance disclosure is included in the manuscript (Appendix E).

@@ -8,8 +8,8 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
-
-\title{Enumeration, Predecessor Multiplicity, Second Moments, and\\Universal Overlap Structure of Reverse-and-Add Images\\[4pt]\large MirrorAdd --- Paper A, Version 2.6.1}
+\hypersetup{hidelinks,pdftitle={MirrorAdd: Enumeration and overlap of reverse-and-add images},pdfauthor={Parth Goyal},pdfsubject={Paper A, revision 2.6.2}}
+\title{Enumeration, Predecessor Multiplicity, Second Moments, and\\Universal Overlap Structure of Reverse-and-Add Images\\[4pt]\large MirrorAdd --- Paper A, Version 2.6.2}
 \author{Parth Goyal}
 \date{December 26, 2026}
 
@@ -18,24 +18,37 @@
 \maketitle
 
 \begin{abstract}
-For every integer base $b \ge 2$, define the canonical reverse-and-add map $T_b(n) = n + \operatorname{rev}_b(n)$ on positive integers, preserving canonical length when reversing trailing zeros. We give a complete, self-contained analysis of the one-step inverse image $U_b(L) \cap \operatorname{Im}(T_b)$ across all bases $b \ge 2$ (generalizing the decimal sequence OEIS \texttt{A190481}). Our main results are: (1) exact closed forms, minimal generating functions $S_b(x)$ and $C_b(x)$, and parity-dependent $(1+x)$ cancellation for the same-length and carry-producing branches $s_b(L)$ and $c_b(L)$, establishing the universal growth eigenvalue $2b-1$ and the binary coincidence $s_2(2m+1) = c_2(2m) = 3^{m-1}$; (2) a universal base-independent overlap law proving that $o_b(L) = |\operatorname{same}_b(L) \cap \operatorname{carry}_b(L)|$ is strictly independent of $b$ within each parity class for $b \ge 3$---matching OEIS \texttt{A060945} for odd $b \ge 3$, \texttt{A097472} on odd lengths of odd bases, and doubled \texttt{A218836} for even $b \ge 4$---with common exponential growth constant $\psi^2 \approx 1.7548776662$ (the square of the plastic constant $\psi^3 = \psi + 1$, previously tabulated for \texttt{A181532} without reference to reverse-and-add), exact bisection relation $O_{\mathrm{even}}^{\mathrm{odd}}(t) = (1-t)O_{\mathrm{odd}}^{\mathrm{odd}}(t)$, and exact parity amplitude ratios $2-\psi$ (odd $L$) and $(2-\psi)/\psi^2$ (even $L$); as a formal corollary of~(1) and~(2), we prove Colin Barker's (2017) empirical rational generating function for OEIS \texttt{A190481}; (3) exact maximum predecessor multiplicity $M_b(L) = (b-1)b^{\lfloor L/2 \rfloor - 1}$ for all $b \ge 2, L \ge 2$, with explicit extremizer $b^L - 1$ except for even $b$ and odd $L = 2m+1$, where the extremizer is $b^L - 1 - b^m$; (4) exact closed-form pure second moments, an exact order-$5$ linear recurrence over $\mathbb{Z}[b]$ for the cross-moment $S_{2,b}^{\mathrm{cross}}(L)$ for all $b \ge 3$ (unified with the overlap theorem through a single $22+22$ bipartite zig-zag graph whose digits remain confined to $\{0,1,2,b-3,b-2,b-1\}$), and a complete matrix proof of the exceptional order-$7$ recurrence at $b = 2$; and (5) sharpness (via $x_0 = b^{L-1}$) of the consecutive length-preservation bound $k_{\max}(b) \le \lfloor \log_2(b-1) \rfloor + 1$ proved by Dumitru~(2026, Theorem~3). To the best of our knowledge, the branch-overlap characterization, the proof of Barker's empirical generating function, the global maximum multiplicity formula, and the second-moment recurrences have not previously appeared in the literature. Complete proofs, worked examples, the full $44$-state zig-zag graph, and minimized overlap transfer matrices are included in the appendices. This paper does not address the base-$10$ Lychrel conjecture.
+How many $L$-digit integers can be written as the sum of a positive integer and its reversal? We count distinct outputs in every integer base $b\ge2$. A predecessor has length $L$ or $L-1$. We obtain closed forms for the two branch counts and compute their intersection using a finite graph that reads digits alternately from opposite ends.
+
+For $b\ge3$ the intersection count depends on the base only through its parity. Its generating function is $x^2/(1-x-x^2-x^4)$ for odd bases and $(x^3+x^4)/(1-2x^2-3x^4-x^6)$ for even bases. Both have exponential growth rate $\psi^2$, where $\psi^3=\psi+1$ and $\psi>1$. The even formula recovers R.~E.~Griswold's decimal pairing of bimorph counts and extends it to all even bases above two. Inclusion--exclusion gives a proof of C.~Barker's empirical generating function for OEIS \texttt{A190481}. The binary intersection has a different generating function and growth rate.
+
+For $L\ge2$ the largest number of predecessors is $(b-1)b^{\lfloor L/2\rfloor-1}$. Weighting the graph by digit-pair multiplicities yields recurrences for the mixed term of the second moment, with five lags for $b\ge3$ and seven in binary. We also give an equality case for B.~Dumitru's bound on consecutive length-preserving steps. The results do not settle the decimal Lychrel problem.
 \end{abstract}
+\medskip
+\begin{center}\small\textsc{Keywords}\quad reverse-and-add, versum numbers, digit carries, generating functions\\[5pt]
+\textsc{Mathematics Subject Classification (2020)}\quad 11A63, 05A15, 68Q45
+\end{center}
 
 \clearpage
 \tableofcontents
 \bigskip
+\noindent\textbf{Reading the results.} Theorem~\ref{thm:t1} counts the branches separately. Theorem~\ref{thm:t2} gives the correction for double counting, and Corollary~\ref{cor:barker} applies it to base ten. Theorems~\ref{thm:t3} and~\ref{thm:t4} count individual predecessors and pairs of predecessors. Appendix~\ref{app:repro} gives the verification procedure.
 
 \clearpage
 \section{Introduction}
-For an integer base $b \ge 2$ and a positive integer $n$, the \emph{reverse-and-add} map $T_b(n) = n + \operatorname{rev}_b(n)$ is most famously studied in the forward direction via Lychrel candidates such as $196$ in base $10$. Much less attention has been paid to its \emph{inverse} image structure: for a fixed length $L \ge 1$, how many $L$-digit integers lie in $\operatorname{Im}(T_b)$, how many predecessors can a single $L$-digit integer have, how do the length-preserving and length-expanding branches overlap, and what governs the higher moments of the predecessor multiplicity function $P_b(y) = |T_b^{-1}(y)|$?
+In decimal, $1010+0101=1111$ and $209+902=1111$. Griswold used this example to illustrate how one reverse sum can have predecessors of different lengths~\cite{gris7}. Counting the two input lengths separately counts $1111$ twice. Our first question is how often that happens. Our second asks how many individual integers can produce the same output.
 
-\paragraph{Related Work.}
-In base $10$, the OEIS~\cite{oeis} catalogs several foundational sequences for $T_{10}$: \texttt{A056964} ($n + \operatorname{rev}_{10}(n)$), \texttt{A067030} ($\operatorname{Im}(T_{10})$), \texttt{A067031} (its complement, the Garden-of-Eden integers), \texttt{A190481} (Aldo Gonz\'alez Lorenzo, May~25, 2011; extended by Lars Blomberg, 2013, and Hiroaki Yamanouchi, 2014) counting $I_{10,1}(L) = |U_{10}(L) \cap \operatorname{Im}(T_{10})|$, \texttt{A232729}--\texttt{A232731} (counting decimal \emph{preimages}, not distinct images), and \texttt{A071266}, \texttt{A072040}--\texttt{A072041} (Klaus Brockhaus, June~8, 2002) tabulating integers with prescribed predecessor counts. On \texttt{A190481}, Colin Barker (March~20, 2017) posted an unproved empirical rational generating function containing the denominator factors $(1 - 19x^2)$ and $(1 - 2x + x^2 - x^3)(1 + 2x + x^2 + x^3) = 1 - 2x^2 - 3x^4 - x^6$; Corollary~\ref{cor:barker} below proves Barker's empirical formula identically from Theorems~\ref{thm:t1} and~\ref{thm:t2}, identifying $(1 - 19x^2)$ as the $b = 10$ eigenvalue factor ($2b - 1 = 19$) and $(1 - 2x^2 - 3x^4 - x^6)$ as the overlap denominator from $O_{\mathrm{even}}(x)$ (which holds for every even $b \ge 4$). Separately, \texttt{A060945} (Len Smiley, 2001), \texttt{A097472}, \texttt{A181532} (Gary W.~Adamson, 2010; with asymptotic ratio \texttt{A109134} $= 1.754877666\ldots$ noted by R.~J.~Mathar, 2010), and \texttt{A218836} (R.~H.~Hardin, 2012; G.f.\ Alois P.~Heinz, 2020) contain no mention of reverse-and-add, Lychrel numbers, or palindromes; the binary overlap sequence $0,0,0,1,0,1,1,2,2,4,4,9$ does not appear in the OEIS. General-base digital functions and carry automata fit naturally into the framework surveyed by Drmota and Grabner~\cite{drmota}.
+\paragraph{Earlier work on versums.}
+For a positive integer $n$, write $T_b(n)=n+\operatorname{rev}_b(n)$ in base $b$. The decimal literature calls such sums \emph{versum numbers}. Griswold~\cite{gris3} grouped inputs of a fixed length by their symmetric digit sums and obtained a factor of $19$ for every two additional decimal digits. He tabulated distinct outputs by length and leading digit~\cite{gris6}. His \emph{primary} predecessors represent equivalence classes of inputs. A \emph{bimorph} has both possible predecessor lengths~\cite{gris7}. He identified the outer digits $1,1$ and observed the restriction to digits $0,1,2,7,8,9$ in the decimal search. He also reported equal counts at consecutive odd and even lengths through $16$ digits, first called the equality a conjecture and then described a one-to-one correspondence by promotion and demotion~\cite{gris8}. Theorem~\ref{thm:t2} proves the equality for every even base $b\ge4$ by counting all lengths. Our maximum in Theorem~\ref{thm:t3} counts every individual input within each class.
 
-Bogdan Dumitru~\cite{dumitru} (\emph{The inverse trees of reverse-and-add palindromes}, December~17, 2026) studies palindromes reachable in $k$ steps. It proves the consecutive length-preservation \emph{upper bound} $t \le 1 + \lfloor \log_2(b-1) \rfloor = \lceil \log_2 b \rceil$ in Theorem~3 (pp.~2--3), which we credit explicitly in Proposition~\ref{prop:t6} below; it does not prove sharpness via $x_0 = b^{L-1}$, nor does it analyze branch overlaps $\operatorname{same}_b(L) \cap \operatorname{carry}_b(L)$, \texttt{A060945}/\texttt{A097472}/\texttt{A218836}, the plastic constant, global maximum multiplicity $M_b(L)$, or second-moment recurrences. To the best of our knowledge, Theorems~\ref{thm:t1}--\ref{thm:t4} and Proposition~\ref{prop:bin7} have not previously appeared in the literature.
+\paragraph{Integer sequences.}
+The OEIS records the decimal map (\texttt{A056964}), its image (\texttt{A067030}), and its complement (\texttt{A067031}). Entry \texttt{A190481} counts distinct outputs by length. There Barker gave an empirical rational generating function in 2017~\cite{barker}. Corollary~\ref{cor:barker} derives this formula from the branch and intersection counts. The compositions, candle trees and recurrence sequences in Theorem~\ref{thm:t2} are known independently~\cite{oeis}. Our result identifies where they occur in this inverse problem.
 
-\paragraph{Organization.}
-Section~\ref{sec:defs} states all definitions and proves Lemma~\ref{lem:det} (binary carries and universal $4$-state determinism). Section~\ref{sec:t1} proves Theorem~\ref{thm:t1} (exact one-step branch counts and generating functions $S_b(x)$ and $C_b(x)$). Section~\ref{sec:t2} establishes the extreme-digit confinement phenomenon, proves Theorem~\ref{thm:t2} (universal base-independent overlap and the plastic constant), and derives Corollary~\ref{cor:barker} (rigorous proof of Barker's 2017 empirical generating function for \texttt{A190481}). Section~\ref{sec:t3} proves Theorem~\ref{thm:t3} (exact maximum predecessor multiplicity and extremizers). Section~\ref{sec:t4} proves Proposition~\ref{prop:pure2} (pure second moments), Theorem~\ref{thm:t4} (the universal order-$5$ cross-moment recurrence for all $b \ge 3$), and Proposition~\ref{prop:bin7} (the exact order-$7$ cross-moment recurrence for $b = 2$). Section~\ref{sec:t6} presents Proposition~\ref{prop:t6} (attributing the upper bound to Dumitru~\cite{dumitru} and proving sharpness via $x_0 = b^{L-1}$). Appendices~\ref{app:zigzag}--\ref{app:repro} give the complete $22+22$ bipartite zig-zag graph, both minimized overlap automata, exact verification tables and small-base rational OGF certificates for $b = 3,4,5,6$, and reproducibility notes.
+\paragraph{Related inverse problems.}
+Dumitru~\cite{dumitru} studies palindromic targets at several inverse depths. His Theorem~3 gives the bound used in Proposition~\ref{prop:t6}. His analysis includes mirrored carries and counts of predecessors for palindromes. We include every one-step output, whether palindromic or otherwise. Two-sided digit automata also occur in the study of sums of palindromes~\cite{rss}.
+
+\paragraph{Scope of the contribution.}
+The results proposed here are the branch split by output length in arbitrary base, the two parity laws for the intersection and the binary exception, the derivation of the decimal series, the global multiplicity bound and the moment formulas. We make no priority claim for the decimal observations, the named sequences, the transfer-matrix method or the length bound.
 
 \clearpage
 \section{Definitions and Foundational Lemmas}\label{sec:defs}
@@ -52,7 +65,7 @@ where $\ell = \ell_b(n)$ is its digit length. Its digit reversal is
 Notice that if $d_0 = 0$ (trailing zeros in $n$), $\operatorname{rev}_b(n)$ is defined using the full length $\ell$ of $n$; thus $\operatorname{rev}_b(n) < b^{\ell-1}$ numerically, while $n + \operatorname{rev}_b(n)$ still sums paired digits $s_i := d_i + d_{\ell-1-i}$ across all $0 \le i \le \ell - 1$. We set $T_b(n) = n + \operatorname{rev}_b(n)$.
 \end{definition}
 
-For each $L \ge 1$, let $U_b(L) = \{n \in \mathbb{Z} : b^{L-1} \le n < b^L\}$ be the set of $L$-digit positive integers, with $|U_b(L)| = (b-1)b^{L-1}$. For any $x \in U_b(\ell)$, the symmetric digit sums $s_i = d_i + d_{\ell-1-i}$ satisfy $s_i = s_{\ell-1-i}$, $s_0 = s_{\ell-1} \in [1, 2b-2]$, and $s_i \in [0, 2b-2]$ for all $1 \le i \le \ell - 2$.
+Set $U_b(0)=\varnothing$. For each $L \ge 1$, let $U_b(L) = \{n \in \mathbb{Z} : b^{L-1} \le n < b^L\}$ be the set of $L$-digit positive integers, with $|U_b(L)| = (b-1)b^{L-1}$. For any $x \in U_b(\ell)$, the symmetric digit sums $s_i = d_i + d_{\ell-1-i}$ satisfy $s_i = s_{\ell-1-i}$, $s_0 = s_{\ell-1} \in [1, 2b-2]$, and $s_i \in [0, 2b-2]$ for all $1 \le i \le \ell - 2$.
 
 Clearly $\ell_b(T_b(x)) \in \{\ell_b(x),\, \ell_b(x) + 1\}$ because $T_b(x) \ge x \ge b^{\ell-1}$ and $T_b(x) < 2 b^\ell \le b^{\ell+1}$. Therefore, the one-step $L$-digit image decomposes into two branches:
 \begin{align*}
@@ -85,7 +98,7 @@ with $c_\ell = y_\ell$. Then:
 s_i = y_L + b v - u = y_H + b q - p,
 \end{equation}
 so $b v + p = (y_H - y_L) + b q + u$. Since $(v,p) \mapsto bv + p$ is injective on $\{0,1\}^2$, the pair $(y_L, y_H)$ and current state $(u,q) \in \{0,1\}^2$ uniquely determine the next state $(v,p) \in \{0,1\}^2$ (and $s_i$).
-\item A candidate $y$ lies in $\operatorname{same}_b(L)$ (with $\ell=L$, initial state $(0,0)$) or $\operatorname{carry}_b(L)$ (with $\ell=L-1$, initial state $(0,1)$) if and only if the unique induced sequence of states $(u_i, q_i)$ satisfies $0 \le s_i \le 2b-2$ for all $i$ (with $s_0 \ge 1$), and at the center: $u_m = q_m$ when $\ell = 2m$ is even, or $s_m = y_m + b q_m - u_m$ is even in $[0, 2b-2]$ (and $\ge 2$ if $\ell = 1$) when $\ell = 2m+1$ is odd.
+\item A candidate $y$ lies in $\operatorname{same}_b(L)$ (with $\ell=L$, initial state $(0,0)$) or $\operatorname{carry}_b(L)$ (with $\ell=L-1$, $L\ge2$, $y_{L-1}=1$, initial state $(0,1)$) if and only if the induced state path exists and its sums satisfy $0 \le s_i \le 2b-2$ for all $i$ (with $s_0 \ge 1$), and at the center: $u_m = q_m$ when $\ell = 2m$ is even, or $s_m = y_m + b q_m - u_m$ is even in $[0, 2b-2]$ (and $\ge 2$ if $\ell = 1$) when $\ell = 2m+1$ is odd.
 \item In that case, the branch predecessor count is the exact product of independent pair multiplicities:
 \begin{equation}\label{eq:prod}
 P_b^{\mathrm{branch}}(y) = w_0(s_0) \prod_{i=1}^{m-1} w(s_i) \cdot \begin{cases} 1 & \ell = 2m,\\ w_{\mathrm{mid}}(s_m) & \ell = 2m+1 \end{cases} \qquad (\ell \ge 2).
@@ -97,7 +110,7 @@ P_b^{\mathrm{branch}}(y) = w_0(s_0) \prod_{i=1}^{m-1} w(s_i) \cdot \begin{cases}
 
 (2) The equations at positions $i$ and $\ell - 1 - i$ are $s_i + c_i = y_i + b c_{i+1}$ and $s_{\ell-1-i} + c_{\ell-1-i} = y_{\ell-1-i} + b c_{\ell-i}$. Since $s_i = s_{\ell-1-i}$, solving both for $s_i$ gives~\eqref{eq:pair}. Rearranging gives $bv + p = (y_H - y_L) + bq + u$. If $bv_1 + p_1 = bv_2 + p_2$ with $v_1, p_1, v_2, p_2 \in \{0,1\}$, then $b(v_1 - v_2) = p_2 - p_1 \in \{-1, 0, 1\}$. Since $b \ge 2$, the only multiple of $b$ in $\{-1,0,1\}$ is $0$, so $v_1 = v_2$ and $p_1 = p_2$.
 
-(3)--(4) Sufficiency and necessity follow immediately because $s_i$ uniquely determines $(y_L, y_H)$ via~\eqref{eq:pair} and the digit choices $(d_i, d_{\ell-1-i})$ for distinct indices $i \in \{0, \dots, \lfloor \ell/2 \rfloor\}$ are mutually independent once all $s_i$ are fixed. In particular, the boundary check at $\ell = 2m$ is simply that the carry $c_m$ leaving position $m-1$ equals the carry $q_m$ entering position $m$, i.e., $u_m = q_m$; at $\ell = 2m+1$ the middle digit satisfies $2d_m + u_m = y_m + b q_m$, which has a solution $d_m \in \{0,\dots,b-1\}$ (unique) iff $w_{\mathrm{mid}}(y_m + bq_m - u_m) = 1$.
+(3)--(4) Each valid path fixes the sums $s_i$. Conversely choose the digits in the disjoint pairs $0\le i<m=\lfloor\ell/2\rfloor$ with these sums, respecting the nonzero leading digit. The two equations in~\eqref{eq:pair} then reproduce every paired output digit. At even length the two descriptions of the center carry agree exactly when $u_m=q_m$. At odd length the remaining equation is $2d_m=y_m+bq_m-u_m$, with the additional condition $d_m\ge1$ for $\ell=1$. Thus a valid center gives one choice. Multiplying the independent pair counts gives~\eqref{eq:prod}.
 \end{proof}
 
 \begin{example}[Non-trivial carry in a valid image]
@@ -115,7 +128,7 @@ s_b(2m+1) &= \frac{b(2b-3)(2b-1)^{m-1} + p_b}{2}, \label{eq:sb}\\
 c_b(2m) &= \frac{b(2b-1)^{m-1} - p_b}{2}, &
 c_b(2m+1) &= \frac{(2b-1)^m - 1}{2}. \label{eq:cb}
 \end{align}
-Both branches have universal dominant growth eigenvalue $\lambda_{b,1} = 2b - 1$ per two digits, i.e., asymptotic exponential density rate $\rho_{b,1} = \sqrt{2b-1}/b$. Moreover:
+The factor per two digits is $2b-1$ for both branches. Define the image density rate as $\rho_{b,1}=\lim_{L\to\infty}(I_{b,1}(L)/|U_b(L)|)^{1/L}$. Then $\rho_{b,1}=\sqrt{2b-1}/b$.
 \begin{enumerate}
 \item For even $b$, both ordinary generating functions $S_b(x) = \sum_{L\ge 1} s_b(L) x^L$ and $C_b(x) = \sum_{L\ge 1} c_b(L) x^L$ have reduced denominator $(1-x^2)(1-(2b-1)x^2)$ of degree $4$; for odd $b$, the factor $(1+x)$ cancels in both, yielding the reduced denominator $(1-x)(1-(2b-1)x^2)$ of degree $3$.
 \item In binary ($b = 2$), the two branches satisfy the exact coincidence $s_2(2m+1) = c_2(2m) = 3^{m-1}$ for all $m \ge 1$.
@@ -201,16 +214,12 @@ When $b$ is odd ($p_b = 1$), the final terms simplify directly as
 \qquad\text{and}\qquad
 -\frac{1 + x}{2}\cdot\frac{x^2}{(1 - x)(1 + x)} = -\frac{x^2}{2(1 - x)},
 \]
-canceling $(1 + x)$ in both $S_b(x)$ and $C_b(x)$ and leaving the reduced denominator $(1 - x)(1 - (2b-1)x^2)$ of degree $3$. When $b$ is even ($p_b = 0$), the final terms are $\frac{x^2}{2(1-x^2)}$ and $-\frac{x^3}{2(1-x^2)}$, each having a simple pole at $x = -1$ with residue $+\frac{1}{4} \ne 0$ (since $-\frac{(-1)^3}{2(1-(-1))} = +\frac{1}{4}$), so both reduced denominators are $(1 - x^2)(1 - (2b-1)x^2)$ of degree $4$. Finally, at $b = 2$ ($p_2 = 0$, $2b-3 = 1$, $2b-1 = 3$), both $s_2(2m+1)$ and $c_2(2m)$ equal $3^{m-1}$.
+so only the factor $1-x$ remains from $1-x^2$. For even $b$, the last terms have poles at both $1$ and $-1$. For either parity the first fractions have poles at both roots of $1-(2b-1)x^2$, since $b^2-(2b-1)=(b-1)^2>0$. These pole sets are disjoint, proving the reduced-denominator claims. The binary equality follows by substitution. Finally, the union lies between the larger branch and their sum. Both grow as $\Theta((2b-1)^{L/2})$, which proves the density limit.
 \end{proof}
 
 \begin{remark}
-Because $s_b(2m) \sim \frac{2b-3}{2}(2b-1)^{m-1}$ and $c_b(2m) \sim \frac{b}{2}(2b-1)^{m-1}$, the overlap $o_b(L)$ is exponentially negligible relative to both branches for every $b \ge 2$:
-\begin{itemize}
-\item For all $b \ge 3$, Theorem~\ref{thm:t2} gives $o_b(L) = O(\psi^{2L})$ with $\psi^2 \approx 1.7548776662 < \sqrt{5} \approx 2.2360679775 \le \sqrt{2b-1}$.
-\item Binary ($b = 2$) is handled separately: $o_2(L)$ does \emph{not} follow $O_{\mathrm{odd}}$ or $O_{\mathrm{even}}$ (note that $\psi^2 \approx 1.7549 > \sqrt{3} \approx 1.7321$), and instead has the strictly smaller exceptional overlap growth rate $\alpha_2 \approx 1.5386013322 < \sqrt{3}$ (see Table~\ref{tab:smallb}).
-\end{itemize}
-Hence $I_{b,1}(L) = \Theta((2b-1)^{L/2})$ and $\rho_{b,1} = \sqrt{2b-1}/b$ for every $b \ge 2$.
+The intersection is exponentially smaller than either branch. For $b\ge3$ its rate per digit is $\psi^2<\sqrt{5}\le\sqrt{2b-1}$ by Theorem~\ref{thm:t2}. For $b=2$ the rate is $1.5386013322\ldots<\sqrt3$, proved in Appendix~\ref{app:binary}. The density conclusion above does not require either estimate.
+
 \end{remark}
 
 \clearpage
@@ -234,7 +243,7 @@ Moreover, the two denominators satisfy the exact degree-$8$ polynomial identity
 &= 1 - 3x^2 - x^4 + 2x^6 + x^8 \nonumber\\
 &= (1 - x^2)(1 - 2x^2 - 3x^4 - x^6), \label{eq:deg8}
 \end{align}
-which yields the exact odd-length bisection identity
+which yields the following bisection identity. Write $O_j^{\rm odd}(t)=\sum_{m\ge0}o_j(2m+1)t^m$ and $O_j^{\rm even}(t)=\sum_{m\ge1}o_j(2m)t^m$ for the two length parities within base class $j$.
 \begin{equation}\label{eq:bisect}
 O_{\mathrm{even}}^{\mathrm{odd}}(t) = (1 - t)\,O_{\mathrm{odd}}^{\mathrm{odd}}(t),
 \end{equation}
@@ -257,7 +266,7 @@ Since $p_s \in \{0,1\}$, we must have $p_s = 0$ and $s_0 = 1$; since $v_s \in \{
 For $L = 2$, $y = 11_b$ has $P_b^{\mathrm{same}}(11_b) = w_0(1) = 1$ and $P_b^{\mathrm{carry}}(11_b) = w_{\mathrm{mid},1}(1 + b)$, which equals $1$ iff $b \ge 3$ is odd (and $0$ otherwise). Hence $o_{\mathrm{odd}}(2) = 1$ and $o_{\mathrm{even}}(2) = 0$.
 
 \textbf{Step 2: The universal $22+22$ bipartite zig-zag graph ($b \ge 7$).}
-For $L \ge 3$, track the joint carry state $(u_s, q_s, u_c, q_c, y_{\mathrm{curr}})$ along the alternating digit sequence $y_0, y_{L-2}, y_1, y_{L-3}, \dots$ (which visits every digit of $y$ exactly once):
+For $L\ge3$ the top digit is fixed. Read the remaining digits once in the order $y_0,y_{L-2},y_1,y_{L-3},\ldots$, keeping the state $(u_s,q_s,u_c,q_c,y_{\rm curr})$.
 \begin{itemize}
 \item From $y_0 = 1$ with $(u_s, q_s) = (0,0)$ and $(u_c, q_c) = (0,1)$, the initial carry step $c_0$ satisfies
 \[
@@ -270,19 +279,19 @@ S_0 = (0,0,1,0,1) \qquad \text{and} \qquad S_1 = (0,0,1,1,2).
 \item Thereafter, a $\mathrm{same}$-branch step ($V_S \to V_C$) maps $(u_s, q_s, u_c, q_c, y_H) \mapsto (v_s, p_s, u_c, q_c, y_L)$ via $s_s = y_H + b q_s - p_s \in [0, 2b-2]$ and $y_L = s_s - b v_s + u_s \in [0, b-1]$.
 \item A $\mathrm{carry}$-branch step ($V_C \to V_S$) maps $(u_s, q_s, u_c, q_c, y_L) \mapsto (u_s, q_s, v_c, p_c, y_H)$ via $s_c = y_L + b v_c - u_c \in [0, 2b-2]$ and $y_H = s_c - b q_c + p_c \in [0, b-1]$.
 \end{itemize}
-Notice that each step shifts the digit by $p - u \in \{-1, 0, +1\}$ (if $v = q$) or by $\pm(b - 1)$ (if $v \ne q$). Performing breadth-first closure from $\{S_0, S_1\}$ symbolically for generic $b \ge 7$ (where the six values $0 < 1 < 2 < b-3 < b-2 < b-1$ are strictly distinct) yields a \emph{closed} bipartite graph $(V_S, V_C)$ of exactly $22 + 22$ states, listed in full in Appendix~\ref{app:zigzag} (Tables~\ref{tab:VS} and~\ref{tab:VC}). Crucially, \emph{every} reachable digit satisfies
+Each edge supplies the next digit. For a fixed next digit the carry pair is unique by Lemma~\ref{lem:det}. Closing at the center therefore counts each output once. Starting from $S_0,S_1$, the four possible pairs $(v,p)$ at each row give Tables~\ref{tab:VS} and~\ref{tab:VC} of Appendix~\ref{app:zigzag}. All $44$ states are reached, and each reachable digit satisfies
 \[
 y \in \{0,\, 1,\, 2,\, b-3,\, b-2,\, b-1\};
 \]
 middle digits $\{3,\dots,b-4\}$ are never reachable for any $b \ge 7$.
 
 \textbf{Step 3: Base independence and exact generating functions.}
-For all $b \ge 7$, the six symbolic letters $\{0,1,2,b-3,b-2,b-1\}$ are strictly distinct, and every inequality $0 \le s \le 2b-2$ and $0 \le y \le b-1$ in Tables~\ref{tab:VS}--\ref{tab:VC} evaluates identically independent of $b$. The \emph{only} place where $b$ enters the unweighted overlap condition is the final middle-digit parity test:
+For $b\ge7$ the edge tests are uniform. Substitute $y=\epsilon b+k$ from the table, where $\epsilon\in\{0,1\}$ and $-3\le k\le2$. Each tested difference from an endpoint of $[0,b-1]$ or $[0,2b-2]$ is affine with integer slope and constant term of magnitude at most $5$. Its sign is fixed. The same argument applies at the weight breakpoint $s=b-1$. Only the following center parity tests depend on $b\bmod2$.
 \begin{itemize}
 \item Odd $L = 2m+1$ (closing on $V_S$): $u_c = q_c$ and $y_m + b q_s - u_s$ even (in $[0,2b-2]$);
 \item Even $L = 2m+2$ (closing on $V_C$): $u_s = q_s$ and $y_m + b q_c - u_c$ even (in $[0,2b-2]$).
 \end{itemize}
-This depends solely on $b \bmod 2$. Applying subset determinization and Moore minimization yields a $16$-state DFA for all odd $b \ge 7$ and a $14$-state DFA for all even $b \ge 8$ (explicitly listed in Appendix~\ref{app:t2dfa}, Tables~\ref{tab:T2odd} and~\ref{tab:T2even}). Evaluating the matrix generating function $O(x) = o_b(2)x^2 + x^2\,e_0^T (I - xM)^{-1} a$, where $e_0$ is the start-state unit vector and $a$ is the accepting-state indicator vector (since one transition from state~$0$ reaches length $L=3$), and verifying $b = 3,4,5,6$ for \emph{all} lengths via the exact rational generating-function certificates in Appendix~\ref{app:tables} (cross-checked against Table~\ref{tab:smallb}) gives~\eqref{eq:Oodd} and~\eqref{eq:Oeven}. Since the resulting rational OGFs match those of \texttt{A060945} ($1/(1-x-x^2-x^4)$), \texttt{A097472} ($1/((1-x)(1-2x-3x^2-x^3))$), and \texttt{A218836} ($1/(1-2x-3x^2-x^3)$), equality holds for every $L$ (not merely initial terms).
+With unit weights, the output count is the initial row times the alternating transfers times the indicated acceptance column. Appendix~\ref{app:tables} verifies~\eqref{eq:Oodd} and~\eqref{eq:Oeven} by finite matrix identities at $b=3,\ldots,8$. The two largest bases represent all $b\ge7$. Appendix~\ref{app:t2dfa} also gives smaller counting matrices. Comparing coefficients with the series in~\cite{oeis} gives the sequence identifications, using the bisection below for odd lengths.
 
 \textbf{Step 4: Explicit verification of the degree-$8$ identity~\eqref{eq:deg8}.}
 Grouping the left-hand side as a difference of squares:
@@ -311,7 +320,7 @@ Let $\psi$ be the unique real root of $\psi^3 = \psi + 1$ and set $\alpha = \psi
 = (\psi^3)^2 - 2\psi\psi^3 + \psi^2 - 1
 = (\psi + 1)^2 - 2\psi(\psi + 1) + \psi^2 - 1 = 0.
 \]
-Multiplying by $(\alpha + 1)$ gives $\alpha^4 - \alpha^3 - \alpha^2 - 1 = 0$, so $z_0 = \alpha^{-1} = \psi^{-2}$ is a root of $1 - x - x^2 - x^4 = 0$. The remaining root $-1$ has modulus $1 < \alpha$, and by Vieta's formulas the two complex conjugate roots $\alpha_2, \overline{\alpha_2}$ of $r^3 - 2r^2 + r - 1 = 0$ satisfy $|\alpha_2|^2 = 1/\alpha = \psi^{-2}$, so $|\alpha_2| = \psi^{-1} \approx 0.7549 < 1$ (and note $\psi^2 - 1 = \psi^{-1}$). Hence $\alpha = \psi^2$ is a Pisot number and strictly dominates all other roots of both denominators (since $t_0 = \psi^{-4}$ is the unique dominant root of $1 - 2t - 3t^2 - t^3$). Evaluating the factor $(1 - t)$ at $t = t_0 = \psi^{-4}$ gives
+Multiplying by $\alpha+1$ gives $\alpha^4-\alpha^3-\alpha^2-1=0$. The cubic is irreducible by the rational root test and its discriminant is $-23$. Its other two roots have modulus $\alpha^{-1/2}=\psi^{-1}<1$, so $\alpha$ is Pisot. The fourth characteristic root is $-1$. Thus $O_{\rm odd}(x)$ has a unique smallest-modulus pole at $1/\alpha$. The full even-base series has \emph{two} such poles, $\pm1/\alpha$. In the variable $t=x^2$, $1-2t-3t^2-t^3$ has just one smallest-modulus zero $t_0=\psi^{-4}$, by~\eqref{eq:deg8}. All these poles are simple. Taking the ratio of the leading pole contributions in~\eqref{eq:bisect} gives
 \[
 1 - \psi^{-4} = 2 - \psi \approx 0.6752820428,
 \]
@@ -319,15 +328,16 @@ since $(2 - \psi)\psi^4 = (2-\psi)(\psi^2+\psi) = \psi^2 + 2\psi - \psi^3 = \psi
 \end{proof}
 
 \begin{example}[Verified non-palindromic overlaps and \texttt{A190481}]
-Not every element of $\operatorname{ov}_b(L)$ is a palindrome. Explicit verified witnesses (with canonical leading zeros preserved on reversal):
+Not every element of $\operatorname{ov}_b(L)$ is a palindrome. These examples display the reversals at their original widths.
 \begin{itemize}
 \item $b = 2,\ L = 7$: $y = 81 = 1010001_2$, since $72 + 9 = 1001000_2 + 0001001_2 = 81$ ($\mathrm{same}$) and $54 + 27 = 110110_2 + 011011_2 = 81$ ($\mathrm{carry}$).
 \item $b = 3,\ L = 5$: $y = 148 = 12111_3$, since $102 + 46 = 10210_3 + 01201_3 = 148$ ($\mathrm{same}$) and $71 + 77 = 2122_3 + 2212_3 = 148$ ($\mathrm{carry}$).
 \item $b = 5,\ L = 5$: $y = 906 = 12111_5$, since $705 + 201 = 10310_5 + 01301_5 = 906$ ($\mathrm{same}$) and $299 + 607 = 2144_5 + 4412_5 = 906$ ($\mathrm{carry}$).
 \end{itemize}
-In base $10$, Table~\ref{tab:a190481} confirms that $s_{10}(L) + c_{10}(L) - o_{10}(L)$ reproduces all ten listed terms of OEIS \texttt{A190481} identically.
+The decimal comparison for lengths $1$ through $10$ appears in Table~\ref{tab:a190481}.
 \end{example}
 
+\clearpage
 \begin{corollary}[Proof of Colin Barker's 2017 empirical generating function for \texttt{A190481}]\label{cor:barker}
 The ordinary generating function of $I_{10,1}(L) = \mathrm{A190481}(L)$ is given identically by Colin Barker's empirical formula (OEIS \texttt{A190481}, March~20, 2017):
 \begin{equation}\label{eq:barker}
@@ -399,7 +409,7 @@ Now let $L \ge 2$ and $m = \lfloor L/2 \rfloor \ge 1$. From~\eqref{eq:w0}--\eqre
 \end{itemize}
 
 \textbf{2. Overlap upper bound ($y \in \operatorname{same}_b(L) \cap \operatorname{carry}_b(L)$).}
-By Step~1 of Theorem~\ref{thm:t2}, $y_0 = y_{L-1} = 1$, which forces $s_0 = 1$ on the $\mathrm{same}$ branch and $s_0 = 1 + b$ on the $\mathrm{carry}$ branch (for $L \ge 3$).
+Step~1 of Theorem~\ref{thm:t2} gives $y_0=y_{L-1}=1$ and $s_0=1$ on the same branch in every base. On the carry branch $s_0=b+1$ when $b\ge3$ and $L\ge3$.
 \begin{itemize}
 \item \emph{Case $b \ge 3$, $L = 2$:} $y = 11_b$ has $P_b^{\mathrm{same}}(y) = w_0(1) = 1$ and $P_b^{\mathrm{carry}}(y) \le 1$, so $P_b(y) \le 2 \le b - 1 = (b-1)b^0$.
 \item \emph{Case $b \ge 3$, $L \ge 3$:} On the $\mathrm{same}$ branch, $w_0(1) = 1$, so $P_b^{\mathrm{same}}(y) \le 1 \cdot b^{m-1}$. On the $\mathrm{carry}$ branch, $w_0(1 + b) = 2b - 1 - (b+1) = b - 2$, so $P_b^{\mathrm{carry}}(y) \le (b-2) b^{\lfloor (L-1)/2 \rfloor - 1} \le (b-2) b^{m-1}$. Summing gives
@@ -417,7 +427,7 @@ Summing gives $P_2(y) \le 2^{m-2} + 2^{m-2} = 2^{m-1} = (2-1)2^{m-1}$ for every 
 \textbf{3. Exact attainment.}
 \begin{itemize}
 \item \emph{Even $L = 2m$, or odd $b$ and odd $L = 2m+1$:} Take $y = b^L - 1$ (all $L$ digits equal to $b-1$). On the $\mathrm{same}$ branch, setting all carries $c_i = 0$ gives $s_i = b - 1$ for every $0 \le i \le m-1$. Since $w_0(b-1) = b-1$ and $w(b-1) = b$, and (when $L$ is odd and $b$ is odd) $2d_m = b - 1$ has the unique integer solution $d_m = (b-1)/2 \in [0, b-1]$, we obtain $P_b(b^L - 1) \ge P_b^{\mathrm{same}}(b^L - 1) = (b-1)b^{m-1}$.
-\item \emph{Even $b$ and odd $L = 2m+1$:} Here $y = b^L - 1$ fails because $2d_m = b - 1$ has no integer solution. Instead take $y = b^L - 1 - b^m$ (all digits $b-1$ except middle digit $y_m = b - 2$). Again all carries vanish, all outer pair sums equal $b - 1$, and $2d_m = b - 2$ has the unique integer solution $d_m = (b-2)/2 \in [0, b-1]$, giving $P_b^{\mathrm{same}}(b^L - 1 - b^m) = (b-1)b^{m-1}$.
+\item \emph{Even $b$ and odd $L = 2m+1$:} For $y=b^L-1$ the paired digits force zero carries from both ends on the same branch, so $2d_m=b-1$ is impossible. The carry branch cannot reach $y$ either, since $2(b^{L-1}-1)<b^L-1$. Instead take $y = b^L - 1 - b^m$ (all digits $b-1$ except middle digit $y_m = b - 2$). Again all carries vanish, all outer pair sums equal $b - 1$, and $2d_m = b - 2$ has the unique integer solution $d_m = (b-2)/2 \in [0, b-1]$, giving $P_b^{\mathrm{same}}(b^L - 1 - b^m) = (b-1)b^{m-1}$.
 \end{itemize}
 Combining upper bounds and attainment establishes $M_b(L) = (b-1)b^{\lfloor L/2 \rfloor - 1}$.
 \end{proof}
@@ -465,7 +475,7 @@ Writing $v_{\mathrm{branch}}^{(1)} = \frac{2\beta_2 - \sigma(b-1)^2}{2}(1,1) + \
 The nontrivial term is the cross-moment $S_{2,b}^{\mathrm{cross}}(L)$.
 
 \begin{theorem}[Universal order-$5$ second-moment cross recurrence]\label{thm:t4}
-For every base $b \ge 3$, both parity subsequences $a_m = S_{2,b}^{\mathrm{cross}}(2m+1)$ ($m \ge 1$) and $a_m = S_{2,b}^{\mathrm{cross}}(2m+2)$ ($m \ge 1$) satisfy the exact order-$5$ linear recurrence over $\mathbb{Z}[b]$:
+For every $b\ge3$, take either $a_m=S_{2,b}^{\mathrm{cross}}(2m+1)$ or $a_m=S_{2,b}^{\mathrm{cross}}(2m+2)$ for $m\ge1$. For $m\ge6$ each sequence satisfies
 \[
 a_m = \sum_{j=1}^5 c_j(b)\,a_{m-j},
 \]
@@ -485,19 +495,26 @@ For $b \ge 7$, equip the exact same $22+22$ bipartite zig-zag graph $(V_S, V_C)$
 S_{2,b}^{\mathrm{cross}}(2m+1) = v_S(b)\, M_S^{m-1} c_{\mathrm{odd}}, \qquad
 S_{2,b}^{\mathrm{cross}}(2m+2) = v_C(b)\, M_C^{m-1} c_{\mathrm{even}} \qquad (m \ge 1).
 \]
-Let $P_5(b, x) = x^5 - \sum_{j=1}^5 c_j(b) x^{5-j}$, and set $w_0 = P_5(b, M_S) c_{\mathrm{odd}}$ and $w_1 = M_S w_0$ (and analogously $w_{0,\mathrm{ev}}, w_{1,\mathrm{ev}}$ for $M_C, c_{\mathrm{even}}$). Note that $\deg_b(c_j) \le 6$ and $\deg_b(M_S^k) \le 2k$.
-\begin{itemize}
-\item \emph{Even $b = 2q \ge 8$:} Every coordinate of $w_1 = M_S P_5(b, M_S) c_{\mathrm{odd}}$ has degree at most $12$ in $q$ (and similarly for $v_S \cdot w_0$, $w_{1,\mathrm{ev}}$, and $v_C \cdot w_{0,\mathrm{ev}}$). Exact integer evaluation at $13 > 12$ distinct even bases ($b = 8, 10, \dots, 32$) gives $v_S \cdot w_0 = 0$, $w_1 = 0$, $v_C \cdot w_{0,\mathrm{ev}} = 0$, and $w_{1,\mathrm{ev}} = 0$ identically over $\mathbb{Z}[q]$. Therefore $v_S M_S^t w_0 = 0$ for all $t \ge 0$, proving the recurrence for all even $b \ge 8$.
-\item \emph{Odd $b = 2q + 1 \ge 7$:} Here the minimal polynomial of $c_{\mathrm{odd}}$ carries an additional factor $(x - b^2)$. Every coordinate of $M_S w_1 - b^2 w_1$ has degree at most $14$ in $q$. Exact integer evaluation at $15 > 14$ distinct odd bases ($b = 7, 9, \dots, 35$) proves identically over $\mathbb{Z}[q]$ that
+We use a finite polynomial certificate. Write $r_m=a_m-\sum_{j=1}^5c_j(b)a_{m-j}$ for $m\ge6$. For either parity, with its corresponding $v,M,c$, this gives
 \[
-M_S w_1 = b^2 w_1, \qquad v_S \cdot w_0 = 0, \qquad v_S \cdot w_1 = 0
+ r_m=vM^{m-6}\left(M^5-\sum_{j=1}^5 c_j(b)M^{5-j}\right)c.
 \]
-(and analogously for $M_C, v_C, c_{\mathrm{even}}$). Because $w_1 = M_S w_0$ is a $b^2$-eigenvector of $M_S$, we have $M_S^t w_1 = b^{2t} w_1$, and therefore $v_S M_S^t w_0 = v_S M_S^{t-1} w_1 = b^{2(t-1)} (v_S \cdot w_1) = 0$ for all $t \ge 1$, while $v_S \cdot w_0 = 0$ covers $t = 0$.
-\end{itemize}
-For $b \in \{3,4,5,6\}$, $S_{2,b}^{\mathrm{cross}}$ is computed by a transfer matrix on the states $(u_s, q_s, u_c, q_c, y)$, of size at most $16b$ per side (in fact $22$ per side). By Cayley--Hamilton, the residual of the stated order-$5$ recurrence satisfies a linear recurrence of order at most $16b$. Exact integer computation shows that it vanishes for $16b$ consecutive values of $m$ ($m = 6, \dots, 5 + 16b$) in both parity classes, hence for all $m \ge 6$ (i.e., odd $L \ge 13$ and even $L \ge 14$).
+Cayley--Hamilton shows that $22$ successive zeros, starting at $m=6$, imply $r_m=0$ for all $m\ge6$ at a fixed base. We now justify a finite set of bases as well.
+
+Fix the parity of $b$. The closing column is constant, the initial row has degree at most two in $b$ and each entry of $M$ has degree at most two. Consequently $\deg a_m\le2m$. As $\deg c_j\le j+1\le2j$, the same bound holds for $r_m$. For $6\le m\le27$ its degree is at most $54$. Evaluating by the integer procedure in Appendix~\ref{app:repro} gives the following certificate for both length parities.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Base values & Number of bases & Range of $m$ & $\max |r_m|$\\\midrule
+$7,9,\ldots,115$ & 55 & $6$--$27$ & 0\\
+$8,10,\ldots,116$ & 55 & $6$--$27$ & 0\\
+$3,4,5,6$ & 4 & $6$--$27$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The first two rows force all $22$ residual polynomials to vanish identically in each base parity. The last row uses the digit equations directly. These four graphs have $22$ reachable states per side, so the same dimension argument applies. The first five terms are obtained from the displayed transfer formula or its small-base version. The recurrence length here and below is a sufficient order, with no assertion of minimality.
+
 \end{proof}
 
-\begin{proposition}[Exact binary order-$7$ cross-moment recurrence]\label{prop:bin7}
+\begin{proposition}[Binary seven-term cross-moment recurrence]\label{prop:bin7}
 At $b = 2$, both parity subsequences $a_m = S_{2,2}^{\mathrm{cross}}(2m+1)$ and $a_m = S_{2,2}^{\mathrm{cross}}(2m+2)$ satisfy the exact order-$7$ linear recurrence
 \[
 a_m = 7a_{m-1} - 12a_{m-2} + 4a_{m-3} + 12a_{m-4} - 64a_{m-5} - 32a_{m-6} + 32a_{m-7}
@@ -505,7 +522,9 @@ a_m = 7a_{m-1} - 12a_{m-2} + 4a_{m-3} + 12a_{m-4} - 64a_{m-5} - 32a_{m-6} + 32a_
 for every $m \ge 8$ (i.e., odd $L \ge 17$ and even $L \ge 18$), with initial values $(a_1,\dots,a_7) = (0,0,2,8,28,100,420)$ (odd) and $(1,2,8,24,92,348,1364)$ (even).
 \end{proposition}
 \begin{proof}
-At $b = 2$, $S_{2,2}^{\mathrm{cross}}$ is computed by a transfer matrix on the states $(u_s, q_s, u_c, q_c, y)$ (retaining both $v_c = 0$ and $v_c = 1$ in the initial carry step), of size at most $16b = 32$ per side (in fact $30$ per side). By Cayley--Hamilton, the residual $r_m = a_m - (7a_{m-1} - 12a_{m-2} + 4a_{m-3} + 12a_{m-4} - 64a_{m-5} - 32a_{m-6} + 32a_{m-7})$ satisfies a linear recurrence of order at most $32$. Exact integer computation verifies that $r_m = 0$ for all $32$ consecutive values $m = 8, \dots, 39$ in both parity classes, hence for all $m \ge 8$. (Equivalently, setting $P_7(x) = x^7 - 7x^6 + 12x^5 - 4x^4 - 12x^3 + 64x^2 + 32x - 32$ and $w_0 = P_7(M_S)c_{\mathrm{odd}}$, $w_{0,\mathrm{ev}} = P_7(M_C)c_{\mathrm{even}}$ on the $30$-state matrices gives $v_S\cdot w_0 = v_S\cdot M_S w_0 = 0$, $M_S^2 w_0 = 0$ and $v_C\cdot w_{0,\mathrm{ev}} = v_C\cdot M_C w_{0,\mathrm{ev}} = 0$, $M_C^2 w_{0,\mathrm{ev}} = 0$.)
+The forced outer digits give $s_{c,0}=1+2v_c\le2$. Thus $v_c=0$ is the only possibility. Then $1=y_{L-2}+2-p_c$, forcing $p_c=1$ and $y_{L-2}=0$. The unique initial state on $V_S$ is $(0,0,0,1,0)$ with weight $w_0(1)w_0(1)=1$. Apply the transitions and center tests of Section~\ref{sec:t2} with $b=2$.
+
+There are at most $2^5=32$ possible states per side, of which $30$ are reached. The product of two successive transfers gives the one-step matrix for each parity subsequence. As in Theorem~\ref{thm:t4}, the difference between the two sides of the claimed recurrence is a fixed row times a power of this matrix times a fixed column. Using Appendix~\ref{app:repro} gives the initial values above and zero residuals for $m=8,\ldots,39$ for each sequence. These $32$ consecutive zeros suffice by Cayley--Hamilton.
 \end{proof}
 
 \clearpage
@@ -516,14 +535,14 @@ For every base $b \ge 2$ and every integer $L \ge 2$, the maximum number of cons
 \[
 k_{\max}(b) = \lfloor \log_2(b - 1) \rfloor + 1 = \lceil \log_2 b \rceil.
 \]
-\emph{Attribution:} The upper bound $k_{\max}(b) \le \lfloor \log_2(b - 1) \rfloor + 1 = \lceil \log_2 b \rceil$ is due to Bogdan Dumitru~\cite[Theorem~3, pp.~2--3]{dumitru} and is not claimed as original here. The sharpness witness $x_0 = b^{L-1}$ (establishing equality for every $b \ge 2$ and $L \ge 2$) is recorded here as an additional observation not proved in~\cite{dumitru}.
+Dumitru~\cite[Theorem~3, pp.~2--3]{dumitru} gives the upper bound. We recall the argument and include the equality case $x_0=b^{L-1}$.
 \end{proposition}
 
 \begin{proof}
 Let $x_0, x_1, \dots, x_k \in U_b(L)$ satisfy $x_j = T_b(x_{j-1})$ for $1 \le j \le k$. For any $x \in U_b(L)$, let $a(x) = d_{L-1}(x) \ge 1$ be its most significant digit and $z(x) = d_0(x) \ge 0$ be its least significant digit. Since $x_j = x_{j-1} + \operatorname{rev}_b(x_{j-1})$ preserves length, we have:
 \begin{enumerate}
 \item $a(x_j) \ge a(x_{j-1}) + z(x_{j-1})$ and $z(x_j) \equiv a(x_{j-1}) + z(x_{j-1}) \pmod{b}$; in fact, since no carry leaves position $L - 1$, $a(x_j) \le b - 1$ forces $a(x_{j-1}) + z(x_{j-1}) \le b - 1$, so \emph{no carry occurs at position $0$ either}!
-\item Therefore, the outer digits satisfy the exact carry-free recurrence
+\item The two outer digits therefore satisfy
 \[
 a(x_j) = a(x_{j-1}) + z(x_{j-1}) + c_{L-1}^{(j)}, \qquad z(x_j) = a(x_{j-1}) + z(x_{j-1}),
 \]
@@ -543,22 +562,42 @@ In base $b = 2$ with $L = 6$: $k_{\max}(2) = \lfloor \log_2 1 \rfloor + 1 = 1$. 
 \end{example}
 
 \clearpage
-\section{Discussion and Open Problems}
-Two natural questions remain open beyond Paper~A:
-\begin{enumerate}
-\item \textbf{Direct bijection for Theorem~\ref{thm:t2}:} We prove exact generating-function equality between $o_{\mathrm{odd}}(L)$ and \texttt{A060945}$(L-2)$ (compositions into $\{1,2,4\}$), and between $o_{\mathrm{odd}}(2m+1)$ and \texttt{A097472}$(m-1)$ (candle trees), but an explicit word-to-composition bijection remains open.
-\item \textbf{Higher iterates ($k \ge 2$):} Determining the exact exponential image density rates $\rho_{b,k}$ for $k \ge 2$ and the limit $\lim_{k\to\infty} \rho_{b,k}$ remain open beyond this paper.
-\end{enumerate}
+\section{Discussion and further questions}
+\paragraph{A decimal consequence.}
+Griswold~\cite[p.~2]{gris6} conjectured a recurrence for the number $V(L)$ of distinct decimal outputs whose leading digit is between $2$ and $9$. A carry-producing predecessor always gives leading digit $1$. For each fixed leading digit $h\in\{2,\ldots,9\}$, the outer same-branch equation gives either $s_0=h$ or $s_0=h-1$, according to the inward high carry. In both cases the low carry is zero. The two choices give one state of each type $E,D$ and different last digits. The initial row for all eight leading digits is therefore $8(1,1)$. Multiplying by the interior matrix of Theorem~\ref{thm:t1} and using its closing vectors gives
+\[
+ V(1)=4,\qquad V(2m)=8\cdot19^{m-1},\qquad
+ V(2m+1)=80\cdot19^{m-1}\quad(m\ge1).
+\]
+In particular $V(L)=19V(L-2)$ for $L\ge4$. This leading-digit split differs from the input-length split in Table~\ref{tab:a190481}. For example, $101=100+001$ has leading digit $1$ and a predecessor of the same length.
 
-\clearpage
-\section*{AI Assistance Disclosure}
-This manuscript was prepared with AI assistance (Google Antigravity) for derivation checks, Python verification scripts, symbolic certificates, and LaTeX typesetting. These theorems have not been formally machine-checked in Lean~4. AI systems are not authors, and the author (Parth Goyal) takes full responsibility for the mathematical correctness and originality of the final submitted manuscript.
+\paragraph{What the intersection measures.}
+For $y=1111$, the same-length predecessor has outer sum $1$ and inner sum $1$, giving $1\cdot2=2$ choices. The three-digit predecessors have outer sum $11$ and center digit $0$, giving $8$ choices. Thus $1111$ counts once in the intersection, has ten individual predecessors and contributes $2\cdot8=16$ to the cross-moment. The two directions of a mixed pair account for $32$ of its $100$ ordered predecessor pairs.
 
-\clearpage
+\paragraph{Questions for further work.}
+Can one read the digits of an odd-base overlap word locally to construct a composition of $L-2$ into $1,2,4$? A direct construction would explain the identity in Theorem~\ref{thm:t2} without rational functions. A separate question is how the output-length density changes after repeated applications. For $k\ge2$ define
+\[
+ I_{b,k}(L)=|U_b(L)\cap\operatorname{Im}(T_b^k)|,\qquad
+ \rho_{b,k}=\limsup_{L\to\infty}\left(\frac{I_{b,k}(L)}{|U_b(L)|}\right)^{1/L}.
+\]
+The images are nested, so $\rho_{b,k}$ has a limit as $k\to\infty$. Its value and the rates for fixed $k\ge2$ are beyond this paper.
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
-\bibitem{dumitru} B.~Dumitru, \emph{The inverse trees of reverse-and-add palindromes}, Hexagon \texttt{2612.03293v1}, Dec.~17, 2026 (14~pp., Univ.\ of Bucharest).
-\bibitem{drmota} M.~Drmota and P.~J.~Grabner, \emph{Analysis of digital functions and applications}, in V.~Berth\'e and M.~Rigo (Eds.), \emph{Combinatorics, Automata and Number Theory}, Cambridge Univ.\ Press, 2010, pp.~452--504.
-\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}: \texttt{A056964}, \texttt{A060945} (L.~Smiley, 2001), \texttt{A067030}--\texttt{A067031} (K.~Brockhaus, 2001), \texttt{A071266}, \texttt{A072040}--\texttt{A072041} (K.~Brockhaus, 2002), \texttt{A097472}, \texttt{A109134}, \texttt{A181532} (G.~W.~Adamson, 2010; ratio noted by R.~J.~Mathar, 2010), \texttt{A190481} (A.~Gonz\'alez Lorenzo, 2011; extended by L.~Blomberg, 2013, and H.~Yamanouchi, 2014; empirical g.f.\ by C.~Barker, Mar.~20, 2017), \texttt{A218836} (R.~H.~Hardin, 2012; G.f.\ A.~P.~Heinz, 2020), and \texttt{A232729}--\texttt{A232731}.
+\bibitem{gris3} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum03.pdf}{\emph{Equivalent Versum Sequences}}, University of Arizona, article 3, revised 1999, especially p.~3.
+\bibitem{gris6} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum06.pdf}{\emph{Versum Numbers}}, University of Arizona, article 6, revised 1999, pp.~1--2.
+\bibitem{gris7} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum07.pdf}{\emph{Versum Predecessors}}, University of Arizona, article 7, revised 1999, pp.~1--4.
+\bibitem{gris8} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum08.pdf}{\emph{Versum Bimorphs}}, University of Arizona, article 8, December 1996, revised September 1999, p.~1.
+\bibitem{barker} A.~Gonz\'alez Lorenzo, \href{https://oeis.org/A190481}{\texttt{A190481}}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2011. Empirical generating function contributed by C.~Barker, March 20, 2017.
+\bibitem{dumitru} B.~Dumitru, \href{https://hexagonmath.org/2612.03293v1}{\emph{The inverse trees of reverse-and-add palindromes}}, Hexagon preprint 2612.03293v1, December 17, 2026, Theorem~3 and Section~3.
+\bibitem{rss} A.~Rajasekaran, J.~Shallit and T.~Smith, \href{https://doi.org/10.4230/LIPIcs.STACS.2018.54}{Sums of palindromes: an approach via automata}, \emph{LIPIcs} \textbf{96} (2018), article 54, 1--12.
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}. The linked entries below identify the comparison sequences used here.
+\begin{itemize}
+\item The decimal operation \href{https://oeis.org/A056964}{\texttt{A056964}}, image \href{https://oeis.org/A067030}{\texttt{A067030}}, complement \href{https://oeis.org/A067031}{\texttt{A067031}}, and prescribed multiplicities \href{https://oeis.org/A071266}{\texttt{A071266}}.
+\item The composition sequence \href{https://oeis.org/A060945}{\texttt{A060945}} has series $1/(1-x-x^2-x^4)$. The related recurrence \href{https://oeis.org/A181532}{\texttt{A181532}} has the limiting ratio \href{https://oeis.org/A109134}{\texttt{A109134}}.
+\item With $D(t)=1-2t-3t^2-t^3$, compare the candle-tree series $1/((1-t)D(t))$ in \href{https://oeis.org/A097472}{\texttt{A097472}} and the sequence with series $1/D(t)$ in \href{https://oeis.org/A218836}{\texttt{A218836}}.
+\end{itemize}
+
 \end{thebibliography}
 
 \input{appendices_generated.tex}

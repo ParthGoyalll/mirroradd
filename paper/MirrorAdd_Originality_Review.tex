@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,hyperref}
+\hypersetup{hidelinks,pdftitle={MirrorAdd: Prior work and verification notes},pdfauthor={OpenAI ChatGPT}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\vers}[2]{\href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum0#1.pdf}{\emph{#2}}}
+\newcommand{\seq}[1]{\href{https://oeis.org/A#1}{\texttt{A#1}}}
+\newcommand{\banner}[1]{{\small\textsc{MirrorAdd \quad / \quad Paper A \quad / \quad v2.6.2}\hfill 26 December 2026}\par\hrule\bigskip{\LARGE\bfseries #1}\par}
+\begin{document}
+\banner{What the earlier literature establishes}
+\textbf{Assessment.} The strongest candidate for an original contribution is the explicit law for the intersection across bases, together with its weighted second-moment recurrence. No earlier source located in this search gave those formulas in that generality. The decimal intersection and its odd/even pairing have a documented history. The paper should lead with the generalization and the proofs.
+
+\textbf{Why the terminology matters.} Search results change when the words \emph{versum} and \emph{bimorph} are used. For example, $1111$ comes from both $1010$ and $209$. Griswold studied the very same phenomenon. His count of two primary predecessor classes differs from the ten individual inputs counted in Section 8. Linked titles below open the sources.
+
+\renewcommand{\arraystretch}{1.16}
+\small
+\begin{tabular}{@{}p{.235\linewidth}@{\hspace{.025\linewidth}}p{.74\linewidth}@{}}
+\toprule
+\textbf{Claim} & \textbf{Prior evidence and defensible scope}\\\midrule
+Branch counts\newline Theorem 3.1 &
+Griswold's \vers{3}{Equivalent Versum Sequences}, p.~3, gives the factor $19$ at fixed decimal input length. \vers{6}{Versum Numbers}, pp.~1--2, tabulates outputs and proposes a leading-digit recurrence. The paper splits by input length at fixed \emph{output} length in arbitrary base. Section 8 also derives the older leading-digit recurrence.\\[5pt]
+Overlap\newline Theorem 4.1 &
+\vers{7}{Versum Predecessors}, pp.~1--3, identifies the two lengths, the outer digits, and a decimal digit restriction. \vers{8}{Versum Bimorphs}, p.~1, calls pairing a conjecture and then describes a one-to-one correspondence. Credit both statements. The base-parity formulas, binary series and asymptotic comparison are the substantive extensions.\\[5pt]
+Decimal series\newline Corollary 4.3 &
+The formula is Colin Barker's, dated March 20, 2017, in \seq{190481}. The contribution here is a derivation. The search did not establish priority for the proof.\\[5pt]
+Multiplicity\newline Theorem 5.1 &
+\seq{071266} studies prescribed representation counts. \href{https://hexagonmath.org/pdf/2612.03293v1}{Dumitru, Section 3}, treats palindromic targets. The maximum here ranges over \emph{all} outputs of a fixed length and accounts for both branches. No matching general formula was located.\\[5pt]
+Second moments\newline Section 6 &
+The method of weighting paths is standard. The potential contribution is the particular pair of pure formulas and the explicit five- and seven-lag mixed recurrences. Minimality is not claimed.\\[5pt]
+Length changes\newline Proposition 7.1 &
+\href{https://hexagonmath.org/pdf/2612.03293v1}{Dumitru, Theorem 3}, pp.~2--3, already proves the bound. Treat the attaining input $b^{L-1}$ as a short observation.\\
+\bottomrule
+\end{tabular}
+\normalsize
+\newpage
+\banner{Verification and publication limits}
+\textbf{Scope of the search.} Public web and arXiv searches covered reverse-and-add, reverse sums, preimages, predecessor multiplicity, mixed moments, versum numbers, bimorphs and the relevant OEIS identifiers. The review included the University of Arizona's \href{https://www2.cs.arizona.edu/icon/oddsends/versum/}{Versum series}, the \href{https://hexagonmath.org/2612.03293v1}{Dumitru preprint} and the \href{https://doi.org/10.4230/LIPIcs.STACS.2018.54}{Rajasekaran--Shallit--Smith paper} as a methodological comparison. For \seq{218836}, a \href{https://www.sequencedb.net/s/A218836}{secondary sequence index} supplied the generating function because the direct entry was inaccessible.
+
+The compositions in \seq{060945}, candle trees in \seq{097472} and growth ratio in \seq{181532} and \seq{109134} are prior results. Matching their generating functions identifies an interpretation. It does not confer priority for the underlying sequences or constant.
+
+\textbf{Limits.} Public indexing can miss unpublished work, non-English literature and papers using different notation. No private plagiarism database or exhaustive MathSciNet or zbMATH review was available. This report compares mathematical claims. It cannot certify first discovery, authorship, absence of copied wording or likely acceptance.
+
+\medskip\hrule\medskip
+{\large\bfseries What changed in the manuscript}
+
+\textbf{Table 5.} The separate counts at lengths $6$--$10$ were wrong by opposite amounts. Direct enumeration of symmetric digit sums confirms the corrected values. The union totals and Barker's formula are unchanged.
+
+\textbf{Binary case.} Proposition 6.3 starts only from $(0,0,0,1,0)$. Appendix D supplies a rational series, a finite certificate and a proof of the growth rate using a root count. The even-base asymptotic argument in Section 4 now distinguishes both dominant poles.
+
+\textbf{Verification.} The source archive contains a standalone verifier. It checks the six tables, direct reversals in bases $2$--$10$ through length $6$, and the finite residual and interpolation ranges in the proofs. A successful run confirms those calculations. The handwritten arguments still require mathematical review.
+
+\medskip\hrule\medskip
+{\large\bfseries Venue rules checked on 26 December 2026}
+
+\href{https://math.colgate.edu/~integers/submit.html}{\textbf{INTEGERS}} requires author-written wording and disclosure of substantive AI use. This revision includes AI-generated prose and proof material. It is unsuitable for submission there as written. An author preparing an eligible manuscript must develop the wording independently, check the arguments and disclose the assistance.
+
+The \href{https://cs.uwaterloo.ca/journals/JIS/}{\textbf{Journal of Integer Sequences}} reports a moratorium on new submissions and expresses hope of resuming in 2027. It gives no firm reopening date. This is a research draft. No paper was submitted or posted.
+
+\vfill{\footnotesize Prepared with OpenAI ChatGPT (Codex) for the author. This is an advisory review, separate from the manuscript.}
+\end{document}

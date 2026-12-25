@@ -1,9 +1,9 @@
 \clearpage
 \appendix
 
-\section{Complete $22+22$ Bipartite Zig-Zag Graph ($b \ge 7$)}\label{app:zigzag}
+\section{The 44-state bipartite graph for bases seven and above}\label{app:zigzag}
 
-Tables~\ref{tab:VS} and~\ref{tab:VC} list every state of $V_S$ and $V_C$ together with all outgoing edges $(u \to v;\, w(s))$ generated directly from \texttt{t4\_and\_t2\_certificate.json}. State tuples denote $(u_s, q_s, u_c, q_c, y)$. Note that $y \in \{0,1,2,b-3,b-2,b-1\}$ for all $44$ states; middle digits $\{3,\dots,b-4\}$ never occur. For $L=3$, the two initial states after step $c_0$ (weight $b-2$ each) are $S_{0}$ and $S_{1}$.
+A row gives the state $(u_s,q_s,u_c,q_c,y)$, followed by each destination and its weight $w(s)$. For unweighted counts use weight one. The two initial states $S_0,S_1$ each have weight $b-2$ for the cross-moment. The digit column uses only $0,1,2,b-3,b-2,b-1$.
 
 \begin{table}[!htbp]\centering\scriptsize
 \caption{All $22$ states of $V_S$ and their outgoing $s$-step edges into $V_C$ (universal for all $b \ge 7$).}\label{tab:VS}
@@ -62,12 +62,12 @@ $C_{21}$ & $(1,1,1,1,b-1)$ & $S_{18}$ ($1$), $S_{19}$ ($1$) \\
 \bottomrule\end{tabular}\end{table}
 
 \clearpage
-\section{Minimized Transfer Matrices for the Overlap Theorem}\label{app:t2dfa}
+\section{Reduced overlap transfer matrices}\label{app:t2dfa}
 
-Applying subset determinization and Moore minimization to the unweighted graph of Appendix~\ref{app:zigzag} yields a $16$-state minimal automaton for all odd $b \ge 7$ and a $14$-state minimal automaton for all even $b \ge 8$ (start state $0$ corresponds to $y_0 = 1$, advancing to length $L=3$ after one transition from the $y_0=1$ start state). Tables~\ref{tab:T2odd} and~\ref{tab:T2even} list their complete sparse transition structures and accepting flags.
+For a compact alternative, use the following counting matrices. State $0$ precedes the initial carry step. For $L\ge3$ the count is $e_0^T M^{L-2}a$, with $a$ the acceptance column. An entry $j:k$ adds $k$ in column $j$. Checking the first $16$ residuals after the initial terms of the generating functions suffices by Cayley--Hamilton, since both matrices have dimension at most $16$. No claim of minimality is needed.
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{Minimized 16-state overlap transfer matrix for odd bases $b \ge 7$ (start $= 0$).}\label{tab:T2odd}
+\caption{Reduced 16-state overlap transfer matrix for odd bases $b \ge 7$ (start $= 0$).}\label{tab:T2odd}
 \begin{tabular}{@{}c c c l@{}}\toprule
 State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
 0 & START & 0 & 1:1, 2:1 \\
@@ -89,7 +89,7 @@ State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
 \bottomrule\end{tabular}\end{table}
 
 \begin{table}[!htbp]\centering\scriptsize
-\caption{Minimized 14-state overlap transfer matrix for even bases $b \ge 8$ (start $= 0$).}\label{tab:T2even}
+\caption{Reduced 14-state overlap transfer matrix for even bases $b \ge 8$ (start $= 0$).}\label{tab:T2even}
 \begin{tabular}{@{}c c c l@{}}\toprule
 State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
 0 & START & 0 & 1:1, 2:1 \\
@@ -112,7 +112,7 @@ State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
 \section{Small-Base Verification, OEIS \texttt{A190481}, and Binary Exception}\label{app:tables}
 
 \begin{table}[!htbp]\centering\small
-\caption{Exact comparison of Theorem~\ref{thm:t1} and Theorem~\ref{thm:t2} against live OEIS \texttt{A190481} ($b=10$, $L=1,\dots,10$).}\label{tab:a190481}
+\caption{Decimal branch counts, intersection and union compared with OEIS \texttt{A190481}.}\label{tab:a190481}
 \begin{tabular}{@{}r r r r r r@{}}\toprule
 $L$ & $s_{10}(L)$ & $c_{10}(L)$ & $o_{10}(L)$ & $s_{10}+c_{10}-o_{10}$ & \texttt{A190481}$(L)$ \\ \midrule
 1 & 4 & 0 & 0 & 4 & 4 \\
@@ -120,11 +120,11 @@ $L$ & $s_{10}(L)$ & $c_{10}(L)$ & $o_{10}(L)$ & $s_{10}+c_{10}-o_{10}$ & \texttt
 3 & 85 & 9 & 1 & 93 & 93 \\
 4 & 162 & 95 & 1 & 256 & 256 \\
 5 & 1615 & 180 & 2 & 1793 & 1793 \\
-6 & 3078 & 1796 & 2 & 4872 & 4872 \\
-7 & 30705 & 3409 & 7 & 34107 & 34107 \\
-8 & 58482 & 34115 & 7 & 92590 & 92590 \\
-9 & 583395 & 64780 & 21 & 648154 & 648154 \\
-10 & 1111158 & 648176 & 21 & 1759313 & 1759313 \\
+6 & 3069 & 1805 & 2 & 4872 & 4872 \\
+7 & 30685 & 3429 & 7 & 34107 & 34107 \\
+8 & 58302 & 34295 & 7 & 92590 & 92590 \\
+9 & 583015 & 65160 & 21 & 648154 & 648154 \\
+10 & 1107729 & 651605 & 21 & 1759313 & 1759313 \\
 \bottomrule\end{tabular}\end{table}
 
 \begin{table}[!htbp]\centering\small
@@ -138,29 +138,76 @@ $b=5$ & 0 & 1 & 1 & 2 & 3 & 6 & 10 & 18 & 31 & 55 & 96 & 169 \\
 $b=6$ & 0 & 0 & 1 & 1 & 2 & 2 & 7 & 7 & 21 & 21 & 65 & 65 \\
 \bottomrule\end{tabular}\end{table}
 
-\paragraph{Exact rational generating-function certificates for $b = 3, 4, 5, 6$.}
-{\small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-Finite values alone (Table~\ref{tab:smallb}) cannot establish an identity for every $L \ge 1$. Instead, \texttt{generate\_small\_base\_ogf\_certs.py} constructs each overlap automaton directly from the digit equations for $b \in \{3,4,5,6\}$ (without assuming generic $b \ge 7$ distinctness of $\{0,1,2,b-3,b-2,b-1\}$), checks exact determinism over $\{0,\dots,b-1\}$, forms an exact equitable partition $M_{\mathrm{raw}} P = P M_{\mathrm{lump}}$ (preserving $e_0^T M^k a$ for every $k \ge 0$), and computes $O_b(x) = o_b(2)x^2 + x^2 e_0^T (I - xM_{\mathrm{lump}})^{-1} a$ via pure-integer Faddeev--LeVerrier:
-\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
-\item \textbf{Odd bases $b = 3, 5$:} Each has $44$ reachable states ($45$ with \textsc{start}), is deterministic ($\max$ subset $=1$), and lumps identically onto the \emph{same} $16$-state matrix $M_{\mathrm{lump}}$ with $o_b(2) = 1$, $N_b(x) = x + 2x^2 - x^3 - 2x^4 - 2x^6 + x^8 + x^{10}$, and $D_b(x) = 1 - 4x^2 + 2x^4 + 3x^6 - x^8 - x^{10} = (1-x^2)(1-x-x^2-x^4)(1+x-x^2-x^4)$. Since $D_b(x) + N_b(x) = (1-x^2)(1+x-x^2-x^4)$, exact cancellation yields
-\[
-O_b(x) = \frac{x^2(D_b(x) + N_b(x))}{D_b(x)} = \frac{x^2}{1 - x - x^2 - x^4} \qquad (b = 3, 5).
-\]
-\item \textbf{Even bases $b = 4, 6$:} Each has $44$ reachable states ($45$ with \textsc{start}), is deterministic ($\max$ subset $=1$), and lumps identically onto the \emph{same} $13$-state matrix $M_{\mathrm{lump}}$ with $o_b(2) = 0$, $N_b(x) = x + x^2 - x^3 - x^4 = (x+x^2)(1-x^2)$, and $D_b(x) = 1 - 3x^2 - x^4 + 2x^6 + x^8 = (1-x^2)(1-2x^2-3x^4-x^6)$. Canceling $(1-x^2)$ yields
-\[
-O_b(x) = \frac{x^2 N_b(x)}{D_b(x)} = \frac{x^3 + x^4}{1 - 2x^2 - 3x^4 - x^6} \qquad (b = 4, 6).
-\]
-\end{itemize}
-Together with the generic $b \ge 7$ derivation in Theorem~\ref{thm:t2}, this proves~\eqref{eq:Oodd} and~\eqref{eq:Oeven} for every $b \ge 3$ and every $L \ge 1$. Full $16\times 16$ and $13\times 13$ integer matrices and accept vectors are archived in \texttt{small\_base\_ogf\_certificates.json} (Appendix~\ref{app:repro}).}
+\paragraph{Finite certificates for the overlap series.}
+Start with the row on $V_S$ at length $3$ as described in Section~\ref{sec:t2}. Use the unweighted transfers, keeping the two sides disjoint, and apply the closing test for the current side at each length. The combined matrix $H$ has dimension $44$ in bases $3$ through $8$, and $60$ in base $2$. In particular, $o_b(L)=vH^{L-3}a$ for $L\ge3$. The actual digit test is used even when two symbolic digits coincide.
+
+For the asserted identity $Q(x)O_b(x)=P(x)$, let $r_L=[x^L](QO_b-P)$ and $d=\deg Q$. For $L\ge d+3$ each term in $r_L$ comes from the matrix formula and $\deg P<d+3$. Thus $r_L=vH^{L-3-d}w$ for a fixed column $w$. The following integer checks give zero at every indicated index, including the initial terms.
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Bases & $d$ & $\dim H$ & Checked $L$ & Series\\ \midrule
+$3,5,7$ & 4 & 44 & $0$--$50$ & \eqref{eq:Oodd}\\
+$4,6,8$ & 6 & 44 & $0$--$52$ & \eqref{eq:Oeven}\\
+$2$ & 14 & 60 & $0$--$76$ & \eqref{eq:binseries}\\ \bottomrule
+\end{tabular}
+\end{center}
+Cayley--Hamilton propagates the last $\dim H$ zeros to every later index. The symbolic graph extends the checks at $7,8$ to larger bases of the same parity. Appendix~\ref{app:repro} describes how to reproduce each calculation.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \clearpage
-\section{Reproducibility}\label{app:repro}
-All symbolic derivations, exact rational generating functions, and Cayley--Hamilton matrix checks in this paper can be reproduced in pure Python~3.11+ (standard library only, zero external packages) from release tag \texttt{v2.6.1-mirroradd} of the public \emph{MirrorAdd} repository (\url{https://github.com/ParthGoyalll/mirroradd}):
-\begin{itemize}\small\raggedright
-\item \texttt{verify\_paper\_a.py} — standalone consolidated verification suite covering Theorems~\ref{thm:t1}--\ref{thm:t4}, Corollary~\ref{cor:barker}, and Propositions~\ref{prop:pure2}, \ref{prop:bin7}, and~\ref{prop:t6}.
-\item \texttt{verify\_cayley\_hamilton\_small\_b.py} — exact $16b$-step Cayley--Hamilton residual proof for $b \in \{2,3,4,5,6\}$ (Theorem~\ref{thm:t4} and Proposition~\ref{prop:bin7}; runtime $< 0.05\,$s).
-\item \texttt{generate\_small\_base\_ogf\_certs.py} / \texttt{small\_base\_ogf\_certificates.json} — exact rational generating-function certificates for $b \in \{3,4,5,6\}$ (Appendix~\ref{app:tables}).
-\item \texttt{verify\_barker\_a190481\_corollary.py} / \texttt{barker\_a190481\_corollary\_cert.json} — exact polynomial identity for Corollary~\ref{cor:barker}.
-\item \texttt{binary\_order7\_certificate.json} — $30+30$ binary zig-zag matrices and $P_7$ annihilation check (Proposition~\ref{prop:bin7}).
-\item \texttt{t4\_and\_t2\_certificate.json} — machine-readable copy of Tables~\ref{tab:VS}--\ref{tab:VC} and exact polynomial recurrence verification bounds ($13 > 12$ even, $15 > 14$ odd).
-\end{itemize}
+\section{Binary overlap and its growth rate}\label{app:binary}
+Write $O_2(x)=\sum_{L\ge1}o_2(L)x^L$. The binary carry step differs from the one at bases $b\ge3$. As in Proposition~\ref{prop:bin7}, only the initial state $(0,0,0,1,0)$ is allowed. Give every valid transition weight one and retain both center tests. The last row of the certificate in Appendix~\ref{app:tables} gives
+\begin{equation}\label{eq:binseries}
+ O_2(x)=\frac{x^4-2x^6+x^7+x^8-x^9-2x^{10}}
+ {1-3x^2+2x^4-2x^6+x^8+2x^{10}+x^{14}}.
+\end{equation}
+For example, the initial nonzero coefficients at degrees $4,6,7,8$ are $1,1,1,2$. These values are a check on the starting index. The proof for all lengths uses the $60$-state residual calculation.
+
+\paragraph{Separation by length parity.}
+Put $t=x^2$ and $F(t)=1-3t+t^2+t^3+t^5$. The denominator in~\eqref{eq:binseries} is $(1+t^2)F(t)$. The even numerator equals $t^2(1-2t)(1+t^2)$, and the odd numerator is $xt^3(1-t)$. Therefore
+\[
+ \sum_{m\ge1}o_2(2m)t^m=\frac{t^2(1-2t)}{F(t)},\qquad
+ \sum_{m\ge0}o_2(2m+1)t^m=\frac{t^3(1-t)}{(1+t^2)F(t)}.
+\]
+\paragraph{Dominant pole.}
+On $|t|=1/2$ we have
+\[
+ |1+t^2+t^3+t^5|\le1+\tfrac14+\tfrac18+\tfrac1{32}
+ =\tfrac{45}{32}<\tfrac32=|3t|.
+\]
+By Rouch\'e's theorem $F$ has exactly one zero in this disk, counted with multiplicity. Since $F(0)=1$ and $F(1/2)=-3/32$, it is a simple real zero $r\in(0,1/2)$. Neither numerator vanishes at $r$, and the other denominator factor has zeros only on $|t|=1$. Each parity series thus has a unique simple pole of smallest modulus at $r$. Partial fractions give $o_2(2m+j)\sim C_j r^{-m}$ for $j=0,1$, with $C_j>0$. In particular
+\[
+ \lim_{L\to\infty}o_2(L)^{1/L}=r^{-1/2}=\alpha_2.
+\]
+Direct rational substitution gives $F(1/a^2)<0<F(1/d^2)$ for $a=1.5386013322$ and $d=1.53860133225$. Hence $a<\alpha_2<d<\sqrt3$. This proves the strict growth gap used in Remark~3.2.
+\clearpage
+\section{Reproducibility and scope of the checks}\label{app:repro}
+The accompanying source archive includes \texttt{verify.py}. Run \texttt{python verify.py} with Python 3.10 or later in the extracted directory. The verifier uses the standard library, exact integers and rational arithmetic. Keep assertions enabled. No online repository is required.
+
+\paragraph{Reconstruction from the digit equations.}
+The pair (overlap, cross-moment) is $(0,0)$ at length one and $(b\bmod2,b\bmod2)$ at length two. From length $3$ onward, keep two numbers at each state, the number $N$ of paths and their total weight $W$. A path represents a single output prefix. Lemma~\ref{lem:det} makes the extension unique once the next digit is fixed. At an accepting state the product of pair weights counts ordered pairs of predecessors, one of each length.
+\begin{quote}\small
+\textbf{Initialize.} For $b=2$ put $(N,W)=(1,1)$ at $(0,0,0,1,0)$. Otherwise put $(1,b-2)$ at each of $S_0,S_1$. Start on side $S$.\\[4pt]
+\textbf{At length $L$.} Sum $(N,W)$ over the states satisfying the closing test of Section~\ref{sec:t2}. Record the two totals as $o_b(L)$ and $S_{2,b}^{\mathrm{cross}}(L)$.\\[4pt]
+\textbf{Advance.} Start an empty row on the opposite side. For each current state and each $(v,p)\in\{0,1\}^2$, compute $s$ and the next digit by the relevant rule in Step~2. Discard invalid sums and digits. Add $(N,Ww(s))$ to the destination. Switch sides and increment $L$.
+\end{quote}
+
+\paragraph{Exact calculations.}
+The verifier compares the printed graph with these rules, evaluates both reduced counting matrices, and checks the coefficient ranges in Appendix~\ref{app:tables}. It checks the residuals in Theorem~\ref{thm:t4} at all interpolation nodes and in Proposition~\ref{prop:bin7} at all required binary indices. The dimension and degree arguments in the proofs justify the finite stopping points.
+
+\paragraph{Independent numerical tests.}
+For $2\le b\le10$ and $1\le L\le6$, direct digit reversal checks both branch counts, both pure second moments, the intersection, the cross-moment and the maximum. For Table~\ref{tab:a190481}, a separate enumeration forms the sets of sums $\sum_{0\le i<\ell}s_i b^i$ for $\ell=L,L-1$, with mirrored sums equal, using only even $s_i$ at an unpaired center and counting its contribution once. The verifier also checks the overlap and cross recurrences through $L=220$ for $2\le b\le35$. These extra tests help detect transcription errors.
+
+\paragraph{AI assistance disclosure.}
+The original draft used Google Antigravity for derivation checks, scripts and typesetting. OpenAI ChatGPT (Codex) assisted with this revision, including literature searches, mathematical arguments, verification code and manuscript wording. The calculations are computer-assisted and have not been formally verified in a proof assistant. Responsibility for the manuscript rests with the author.
