@@ -1,0 +1,166 @@
+\clearpage
+\appendix
+
+\section{Complete $22+22$ Bipartite Zig-Zag Graph ($b \ge 7$)}\label{app:zigzag}
+
+Tables~\ref{tab:VS} and~\ref{tab:VC} list every state of $V_S$ and $V_C$ together with all outgoing edges $(u \to v;\, w(s))$ generated directly from \texttt{t4\_and\_t2\_certificate.json}. State tuples denote $(u_s, q_s, u_c, q_c, y)$. Note that $y \in \{0,1,2,b-3,b-2,b-1\}$ for all $44$ states; middle digits $\{3,\dots,b-4\}$ never occur. For $L=3$, the two initial states after step $c_0$ (weight $b-2$ each) are $S_{0}$ and $S_{1}$.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{All $22$ states of $V_S$ and their outgoing $s$-step edges into $V_C$ (universal for all $b \ge 7$).}\label{tab:VS}
+\begin{tabular}{@{}l c l@{}}\toprule
+ID & $(u_s,q_s,u_c,q_c,y)$ & Outgoing edges $(\text{target},\, w(s))$ \\ \midrule
+$S_{0}$ & $(0,0,1,0,1)$ & $C_{0}$ ($2$), $C_{1}$ ($1$) \\
+$S_{1}$ & $(0,0,1,1,2)$ & $C_{2}$ ($3$), $C_{3}$ ($2$) \\
+$S_{2}$ & $(0,0,0,0,0)$ & $C_{4}$ ($1$) \\
+$S_{3}$ & $(0,0,0,1,1)$ & $C_{5}$ ($2$), $C_{6}$ ($1$) \\
+$S_{4}$ & $(0,1,1,0,b-1)$ & $C_{7}$ ($1$) \\
+$S_{5}$ & $(0,1,1,0,0)$ & $C_{8}$ ($b-1$), $C_{9}$ ($b$) \\
+$S_{6}$ & $(0,1,1,1,1)$ & $C_{10}$ ($b-2$), $C_{11}$ ($b-1$) \\
+$S_{7}$ & $(1,1,0,0,b-3)$ & $C_{12}$ ($2$), $C_{13}$ ($3$) \\
+$S_{8}$ & $(1,1,0,1,b-2)$ & $C_{14}$ ($1$), $C_{15}$ ($2$) \\
+$S_{9}$ & $(1,0,1,0,b-1)$ & $C_{8}$ ($b$), $C_{9}$ ($b-1$) \\
+$S_{10}$ & $(0,1,0,0,b-2)$ & $C_{12}$ ($1$), $C_{13}$ ($2$) \\
+$S_{11}$ & $(0,1,0,1,b-1)$ & $C_{15}$ ($1$) \\
+$S_{12}$ & $(1,0,1,0,0)$ & $C_{0}$ ($1$) \\
+$S_{13}$ & $(1,0,1,1,1)$ & $C_{2}$ ($2$), $C_{3}$ ($1$) \\
+$S_{14}$ & $(1,1,1,1,0)$ & $C_{10}$ ($b-1$), $C_{11}$ ($b$) \\
+$S_{15}$ & $(1,0,0,0,b-2)$ & $C_{16}$ ($b-1$), $C_{17}$ ($b-2$) \\
+$S_{16}$ & $(1,0,0,1,b-1)$ & $C_{18}$ ($b$), $C_{19}$ ($b-1$) \\
+$S_{17}$ & $(1,0,0,1,0)$ & $C_{5}$ ($1$) \\
+$S_{18}$ & $(1,1,1,0,b-2)$ & $C_{20}$ ($1$), $C_{7}$ ($2$) \\
+$S_{19}$ & $(1,1,1,1,b-1)$ & $C_{21}$ ($1$) \\
+$S_{20}$ & $(0,0,0,0,b-1)$ & $C_{16}$ ($b$), $C_{17}$ ($b-1$) \\
+$S_{21}$ & $(0,1,0,1,0)$ & $C_{18}$ ($b-1$), $C_{19}$ ($b$) \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{All $22$ states of $V_C$ and their outgoing $c$-step edges into $V_S$ (universal for all $b \ge 7$).}\label{tab:VC}
+\begin{tabular}{@{}l c l@{}}\toprule
+ID & $(u_s,q_s,u_c,q_c,y)$ & Outgoing edges $(\text{target},\, w(s))$ \\ \midrule
+$C_{0}$ & $(0,0,1,0,1)$ & $S_{2}$ ($1$), $S_{3}$ ($1$) \\
+$C_{1}$ & $(0,1,1,0,0)$ & $S_{4}$ ($b$) \\
+$C_{2}$ & $(0,0,1,1,2)$ & $S_{0}$ ($b-2$), $S_{1}$ ($b-2$) \\
+$C_{3}$ & $(0,1,1,1,1)$ & $S_{5}$ ($b-1$), $S_{6}$ ($b-1$) \\
+$C_{4}$ & $(0,0,0,0,0)$ & $S_{2}$ ($1$), $S_{3}$ ($1$) \\
+$C_{5}$ & $(0,0,0,1,1)$ & $S_{0}$ ($b-2$), $S_{1}$ ($b-2$) \\
+$C_{6}$ & $(0,1,0,1,0)$ & $S_{5}$ ($b-1$), $S_{6}$ ($b-1$) \\
+$C_{7}$ & $(1,1,1,0,b-2)$ & $S_{7}$ ($b-2$), $S_{8}$ ($b-2$) \\
+$C_{8}$ & $(1,0,1,0,0)$ & $S_{9}$ ($b$) \\
+$C_{9}$ & $(0,1,1,0,b-1)$ & $S_{10}$ ($b-1$), $S_{11}$ ($b-1$) \\
+$C_{10}$ & $(1,0,1,1,1)$ & $S_{12}$ ($b-1$), $S_{13}$ ($b-1$) \\
+$C_{11}$ & $(1,1,1,1,0)$ & $S_{14}$ ($b$) \\
+$C_{12}$ & $(1,0,0,0,b-2)$ & $S_{15}$ ($b-1$), $S_{16}$ ($b-1$) \\
+$C_{13}$ & $(1,1,0,0,b-3)$ & $S_{7}$ ($b-2$), $S_{8}$ ($b-2$) \\
+$C_{14}$ & $(1,0,0,1,b-1)$ & $S_{17}$ ($b$) \\
+$C_{15}$ & $(1,1,0,1,b-2)$ & $S_{18}$ ($1$), $S_{19}$ ($1$) \\
+$C_{16}$ & $(0,0,0,0,b-1)$ & $S_{20}$ ($b$) \\
+$C_{17}$ & $(0,1,0,0,b-2)$ & $S_{10}$ ($b-1$), $S_{11}$ ($b-1$) \\
+$C_{18}$ & $(1,0,0,1,0)$ & $S_{12}$ ($b-1$), $S_{13}$ ($b-1$) \\
+$C_{19}$ & $(0,1,0,1,b-1)$ & $S_{21}$ ($b$) \\
+$C_{20}$ & $(1,0,1,0,b-1)$ & $S_{15}$ ($b-1$), $S_{16}$ ($b-1$) \\
+$C_{21}$ & $(1,1,1,1,b-1)$ & $S_{18}$ ($1$), $S_{19}$ ($1$) \\
+\bottomrule\end{tabular}\end{table}
+
+\clearpage
+\section{Minimized Transfer Matrices for the Overlap Theorem}\label{app:t2dfa}
+
+Applying subset determinization and Moore minimization to the unweighted graph of Appendix~\ref{app:zigzag} yields a $16$-state minimal automaton for all odd $b \ge 7$ and a $14$-state minimal automaton for all even $b \ge 8$ (start state $0$ corresponds to $y_0 = 1$, advancing to length $L=3$ after one transition from the $y_0=1$ start state). Tables~\ref{tab:T2odd} and~\ref{tab:T2even} list their complete sparse transition structures and accepting flags.
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{Minimized 16-state overlap transfer matrix for odd bases $b \ge 7$ (start $= 0$).}\label{tab:T2odd}
+\begin{tabular}{@{}c c c l@{}}\toprule
+State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
+0 & START & 0 & 1:1, 2:1 \\
+1 & S & 0 & 3:1, 4:1 \\
+2 & S & 1 & 5:1, 6:1 \\
+3 & C & 1 & 7:1, 8:1 \\
+4 & C & 0 & 9:1 \\
+5 & C & 1 & 1:1, 2:1 \\
+6 & C & 0 & 10:1, 11:1 \\
+7 & S & 1 & 3:1 \\
+8 & S & 0 & 5:1, 6:1 \\
+9 & S & 0 & 5:1 \\
+10 & S & 0 & 12:1, 13:1 \\
+11 & S & 1 & 13:1, 14:1 \\
+12 & C & 0 & 10:1 \\
+13 & C & 0 & 2:1, 15:1 \\
+14 & C & 1 & 11:1 \\
+15 & S & 0 & 3:1 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\caption{Minimized 14-state overlap transfer matrix for even bases $b \ge 8$ (start $= 0$).}\label{tab:T2even}
+\begin{tabular}{@{}c c c l@{}}\toprule
+State & Side & Accept & Transitions $(\text{dst}:\text{mult})$ \\ \midrule
+0 & START & 0 & 1:1, 2:1 \\
+1 & S & 0 & 3:1, 4:1 \\
+2 & S & 1 & 5:1, 6:1 \\
+3 & C & 1 & 7:1, 8:1 \\
+4 & C & 0 & 9:1 \\
+5 & C & 0 & 1:1, 2:1 \\
+6 & C & 0 & 10:2 \\
+7 & S & 1 & 3:1 \\
+8 & S & 0 & 5:1, 6:1 \\
+9 & S & 0 & 5:1 \\
+10 & S & 0 & 11:1, 12:1 \\
+11 & C & 0 & 10:1 \\
+12 & C & 0 & 2:1, 13:1 \\
+13 & S & 0 & 3:1 \\
+\bottomrule\end{tabular}\end{table}
+
+\clearpage
+\section{Small-Base Verification, OEIS \texttt{A190481}, and Binary Exception}\label{app:tables}
+
+\begin{table}[!htbp]\centering\small
+\caption{Exact comparison of Theorem~\ref{thm:t1} and Theorem~\ref{thm:t2} against live OEIS \texttt{A190481} ($b=10$, $L=1,\dots,10$).}\label{tab:a190481}
+\begin{tabular}{@{}r r r r r r@{}}\toprule
+$L$ & $s_{10}(L)$ & $c_{10}(L)$ & $o_{10}(L)$ & $s_{10}+c_{10}-o_{10}$ & \texttt{A190481}$(L)$ \\ \midrule
+1 & 4 & 0 & 0 & 4 & 4 \\
+2 & 9 & 5 & 0 & 14 & 14 \\
+3 & 85 & 9 & 1 & 93 & 93 \\
+4 & 162 & 95 & 1 & 256 & 256 \\
+5 & 1615 & 180 & 2 & 1793 & 1793 \\
+6 & 3078 & 1796 & 2 & 4872 & 4872 \\
+7 & 30705 & 3409 & 7 & 34107 & 34107 \\
+8 & 58482 & 34115 & 7 & 92590 & 92590 \\
+9 & 583395 & 64780 & 21 & 648154 & 648154 \\
+10 & 1111158 & 648176 & 21 & 1759313 & 1759313 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Exact overlap counts $o_b(L)$ for small bases $b = 2, 3, 4, 5, 6$ and $L = 1,\dots,12$, confirming the parity collapse for all $b \ge 3$ and the exceptional binary sequence ($b = 2$).}\label{tab:smallb}
+\begin{tabular}{@{}l rrrrrrrrrrrr@{}}\toprule
+Base / $L$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \midrule
+$b=2$ & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 2 & 2 & 4 & 4 & 9 \\
+$b=3$ & 0 & 1 & 1 & 2 & 3 & 6 & 10 & 18 & 31 & 55 & 96 & 169 \\
+$b=4$ & 0 & 0 & 1 & 1 & 2 & 2 & 7 & 7 & 21 & 21 & 65 & 65 \\
+$b=5$ & 0 & 1 & 1 & 2 & 3 & 6 & 10 & 18 & 31 & 55 & 96 & 169 \\
+$b=6$ & 0 & 0 & 1 & 1 & 2 & 2 & 7 & 7 & 21 & 21 & 65 & 65 \\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Exact rational generating-function certificates for $b = 3, 4, 5, 6$.}
+{\small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+Finite values alone (Table~\ref{tab:smallb}) cannot establish an identity for every $L \ge 1$. Instead, \texttt{generate\_small\_base\_ogf\_certs.py} constructs each overlap automaton directly from the digit equations for $b \in \{3,4,5,6\}$ (without assuming generic $b \ge 7$ distinctness of $\{0,1,2,b-3,b-2,b-1\}$), checks exact determinism over $\{0,\dots,b-1\}$, forms an exact equitable partition $M_{\mathrm{raw}} P = P M_{\mathrm{lump}}$ (preserving $e_0^T M^k a$ for every $k \ge 0$), and computes $O_b(x) = o_b(2)x^2 + x^2 e_0^T (I - xM_{\mathrm{lump}})^{-1} a$ via pure-integer Faddeev--LeVerrier:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item \textbf{Odd bases $b = 3, 5$:} Each has $44$ reachable states ($45$ with \textsc{start}), is deterministic ($\max$ subset $=1$), and lumps identically onto the \emph{same} $16$-state matrix $M_{\mathrm{lump}}$ with $o_b(2) = 1$, $N_b(x) = x + 2x^2 - x^3 - 2x^4 - 2x^6 + x^8 + x^{10}$, and $D_b(x) = 1 - 4x^2 + 2x^4 + 3x^6 - x^8 - x^{10} = (1-x^2)(1-x-x^2-x^4)(1+x-x^2-x^4)$. Since $D_b(x) + N_b(x) = (1-x^2)(1+x-x^2-x^4)$, exact cancellation yields
+\[
+O_b(x) = \frac{x^2(D_b(x) + N_b(x))}{D_b(x)} = \frac{x^2}{1 - x - x^2 - x^4} \qquad (b = 3, 5).
+\]
+\item \textbf{Even bases $b = 4, 6$:} Each has $44$ reachable states ($45$ with \textsc{start}), is deterministic ($\max$ subset $=1$), and lumps identically onto the \emph{same} $13$-state matrix $M_{\mathrm{lump}}$ with $o_b(2) = 0$, $N_b(x) = x + x^2 - x^3 - x^4 = (x+x^2)(1-x^2)$, and $D_b(x) = 1 - 3x^2 - x^4 + 2x^6 + x^8 = (1-x^2)(1-2x^2-3x^4-x^6)$. Canceling $(1-x^2)$ yields
+\[
+O_b(x) = \frac{x^2 N_b(x)}{D_b(x)} = \frac{x^3 + x^4}{1 - 2x^2 - 3x^4 - x^6} \qquad (b = 4, 6).
+\]
+\end{itemize}
+Together with the generic $b \ge 7$ derivation in Theorem~\ref{thm:t2}, this proves~\eqref{eq:Oodd} and~\eqref{eq:Oeven} for every $b \ge 3$ and every $L \ge 1$. Full $16\times 16$ and $13\times 13$ integer matrices and accept vectors are archived in \texttt{small\_base\_ogf\_certificates.json} (Appendix~\ref{app:repro}).}
+
+\clearpage
+\section{Reproducibility}\label{app:repro}
+All symbolic derivations, exact rational generating functions, and Cayley--Hamilton matrix checks in this paper can be reproduced in pure Python~3.11+ (standard library only, zero external packages) from release tag \texttt{v2.6.1-mirroradd} of the public \emph{MirrorAdd} repository (\url{https://github.com/ParthGoyalll/mirroradd}):
+\begin{itemize}\small\raggedright
+\item \texttt{verify\_paper\_a.py} — standalone consolidated verification suite covering Theorems~\ref{thm:t1}--\ref{thm:t4}, Corollary~\ref{cor:barker}, and Propositions~\ref{prop:pure2}, \ref{prop:bin7}, and~\ref{prop:t6}.
+\item \texttt{verify\_cayley\_hamilton\_small\_b.py} — exact $16b$-step Cayley--Hamilton residual proof for $b \in \{2,3,4,5,6\}$ (Theorem~\ref{thm:t4} and Proposition~\ref{prop:bin7}; runtime $< 0.05\,$s).
+\item \texttt{generate\_small\_base\_ogf\_certs.py} / \texttt{small\_base\_ogf\_certificates.json} — exact rational generating-function certificates for $b \in \{3,4,5,6\}$ (Appendix~\ref{app:tables}).
+\item \texttt{verify\_barker\_a190481\_corollary.py} / \texttt{barker\_a190481\_corollary\_cert.json} — exact polynomial identity for Corollary~\ref{cor:barker}.
+\item \texttt{binary\_order7\_certificate.json} — $30+30$ binary zig-zag matrices and $P_7$ annihilation check (Proposition~\ref{prop:bin7}).
+\item \texttt{t4\_and\_t2\_certificate.json} — machine-readable copy of Tables~\ref{tab:VS}--\ref{tab:VC} and exact polynomial recurrence verification bounds ($13 > 12$ even, $15 > 14$ odd).
+\end{itemize}
