@@ -11,6 +11,7 @@ Pure Python 3.11+ standard-library verification — zero external packages requi
 
 - `paper/Paper_A.pdf` — compiled manuscript (25 pp., 0 TeX warnings)
 - `paper/main.tex`, `paper/appendices_generated.tex` — LaTeX source
+- `LITERATURE_AUDIT.md` — supplementary literature audit separating directly inspected primary sources from inaccessible/uninspected leads (not ruled out as prior work)
 - `verification/verify_paper_a.py` — consolidated verification suite (Lemma 2.2, Theorems 3.1–6.2, Corollary 4.3, Propositions 6.1, 6.3, and 7.1)
 - `verification/verify_cayley_hamilton_small_b.py` — exact `16b`-step Cayley–Hamilton proof check for `b = 2, 3, 4, 5, 6`
 - `verification/generate_small_base_ogf_certs.py` — pure-integer Faddeev–LeVerrier rational OGF certificates for `b = 3, 4, 5, 6`
