@@ -8,9 +8,12 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
-\hypersetup{hidelinks,pdftitle={MirrorAdd: Enumeration and overlap of reverse-and-add images},pdfauthor={Parth Goyal},pdfsubject={Paper A, revision 2.6.2}}
-\title{Enumeration, Predecessor Multiplicity, Second Moments, and\\Universal Overlap Structure of Reverse-and-Add Images\\[4pt]\large MirrorAdd --- Paper A, Version 2.6.2}
-\author{Parth Goyal}
+\hypersetup{hidelinks,pdftitle={Enumeration, Predecessor Multiplicity, Second Moments, and Universal Overlap Structure of Reverse-and-Add Images},pdfauthor={Parth Goyal}}
+\title{Enumeration, Predecessor Multiplicity, Second Moments, and\\Universal Overlap Structure of Reverse-and-Add Images}
+\author{Parth Goyal\\
+\small Independent Researcher\\
+\small \href{mailto:parthhgoyal@gmail.com}{\texttt{parthhgoyal@gmail.com}}\\
+\small ORCID iD: \href{https://orcid.org/0009-0007-9717-2210}{\texttt{0009-0007-9717-2210}}}
 \date{December 26, 2026}
 
 \begin{document}
@@ -22,7 +25,7 @@ How many $L$-digit integers can be written as the sum of a positive integer and 
 
 For $b\ge3$ the intersection count depends on the base only through its parity. Its generating function is $x^2/(1-x-x^2-x^4)$ for odd bases and $(x^3+x^4)/(1-2x^2-3x^4-x^6)$ for even bases. Both have exponential growth rate $\psi^2$, where $\psi^3=\psi+1$ and $\psi>1$. The even formula recovers R.~E.~Griswold's decimal pairing of bimorph counts and extends it to all even bases above two. Inclusion--exclusion gives a proof of C.~Barker's empirical generating function for OEIS \texttt{A190481}. The binary intersection has a different generating function and growth rate.
 
-For $L\ge2$ the largest number of predecessors is $(b-1)b^{\lfloor L/2\rfloor-1}$. Weighting the graph by digit-pair multiplicities yields recurrences for the mixed term of the second moment, with five lags for $b\ge3$ and seven in binary. We also give an equality case for B.~Dumitru's bound on consecutive length-preserving steps. The results do not settle the decimal Lychrel problem.
+For $L\ge2$ the largest number of predecessors is $(b-1)b^{\lfloor L/2\rfloor-1}$. Weighting the graph by digit-pair multiplicities yields recurrences for the mixed term of the second moment, with five lags for $b\ge3$ and seven in binary. The results do not settle the decimal Lychrel problem.
 \end{abstract}
 \medskip
 \begin{center}\small\textsc{Keywords}\quad reverse-and-add, versum numbers, digit carries, generating functions\\[5pt]
@@ -45,7 +48,7 @@ For a positive integer $n$, write $T_b(n)=n+\operatorname{rev}_b(n)$ in base $b$
 The OEIS records the decimal map (\texttt{A056964}), its image (\texttt{A067030}), and its complement (\texttt{A067031}). Entry \texttt{A190481} counts distinct outputs by length. There Barker gave an empirical rational generating function in 2017~\cite{barker}. Corollary~\ref{cor:barker} derives this formula from the branch and intersection counts. The compositions, candle trees and recurrence sequences in Theorem~\ref{thm:t2} are known independently~\cite{oeis}. Our result identifies where they occur in this inverse problem.
 
 \paragraph{Related inverse problems.}
-Dumitru~\cite{dumitru} studies palindromic targets at several inverse depths. His Theorem~3 gives the bound used in Proposition~\ref{prop:t6}. His analysis includes mirrored carries and counts of predecessors for palindromes. We include every one-step output, whether palindromic or otherwise. Two-sided digit automata also occur in the study of sums of palindromes~\cite{rss}.
+Dumitru~\cite{dumitru} studies palindromic targets at several inverse depths. His Theorem~3 gives the bound recalled in Remark~\ref{rem:t6}. His analysis includes mirrored carries and counts of predecessors for palindromes. We include every one-step output, whether palindromic or otherwise. Two-sided digit automata also occur in the study of sums of palindromes~\cite{rss}.
 
 \paragraph{Scope of the contribution.}
 The results proposed here are the branch split by output length in arbitrary base, the two parity laws for the intersection and the binary exception, the derivation of the decimal series, the global multiplicity bound and the moment formulas. We make no priority claim for the decimal observations, the named sequences, the transfer-matrix method or the length bound.
@@ -337,6 +340,20 @@ Not every element of $\operatorname{ov}_b(L)$ is a palindrome. These examples di
 The decimal comparison for lengths $1$ through $10$ appears in Table~\ref{tab:a190481}.
 \end{example}
 
+\begin{corollary}[Divisibility of overlap elements by $b+1$]\label{cor:div}
+For every base $b \ge 2$, every length $L \ge 2$, and every $y \in \operatorname{ov}_b(L)$, we have $(b+1) \mid y$.
+\end{corollary}
+
+\begin{proof}
+By definition of $\operatorname{ov}_b(L)$, the integer $y$ admits a predecessor in $U_b(L)$ and a predecessor in $U_b(L-1)$. One of the two lengths $L$ and $L-1$ is even; write a predecessor of that length as $n = \sum_{i=0}^{2m-1} d_i b^i$ with $m \ge 1$ (retaining leading zeros on reversal when $d_0 = 0$). Then
+\[
+y = T_b(n) = \sum_{i=0}^{2m-1} d_i\bigl(b^i + b^{2m-1-i}\bigr).
+\]
+Since $b \equiv -1 \pmod{b+1}$ and $i$ and $2m-1-i$ have opposite parity for every $0 \le i \le 2m-1$, each factor satisfies $b^i + b^{2m-1-i} \equiv (-1)^i + (-1)^{2m-1-i} = 0 \pmod{b+1}$. Thus $(b+1) \mid y$.
+\end{proof}
+
+Corollary~\ref{cor:div} generalizes Griswold's observation that every decimal versum bimorph is divisible by~$11$ (together with his note that the same reasoning gives $b+1$ in base~$b$)~\cite{gris8}. For instance, the three non-palindromic witnesses above satisfy $81 = 3 \cdot 27$, $148 = 4 \cdot 37$, and $906 = 6 \cdot 151$.
+
 \clearpage
 \begin{corollary}[Proof of Colin Barker's 2017 empirical generating function for \texttt{A190481}]\label{cor:barker}
 The ordinary generating function of $I_{10,1}(L) = \mathrm{A190481}(L)$ is given identically by Colin Barker's empirical formula (OEIS \texttt{A190481}, March~20, 2017):
@@ -530,32 +547,15 @@ There are at most $2^5=32$ possible states per side, of which $30$ are reached. 
 \clearpage
 \section{Consecutive Length Preservation}\label{sec:t6}
 
-\begin{proposition}[Consecutive length-preservation bound and sharpness]\label{prop:t6}
-For every base $b \ge 2$ and every integer $L \ge 2$, the maximum number of consecutive length-preserving iterates of $T_b$ starting at an $L$-digit integer $x_0 \in U_b(L)$ satisfies
+\begin{remark}[Consecutive length-preservation bound]\label{rem:t6}
+For every base $b \ge 2$ and every integer $L \ge 2$, Dumitru~\cite[Theorem~3, pp.~2--3]{dumitru} shows that the maximum number of consecutive length-preserving iterates of $T_b$ starting at an $L$-digit integer $x_0 \in U_b(L)$ satisfies
 \[
 k_{\max}(b) = \lfloor \log_2(b - 1) \rfloor + 1 = \lceil \log_2 b \rceil.
 \]
-Dumitru~\cite[Theorem~3, pp.~2--3]{dumitru} gives the upper bound. We recall the argument and include the equality case $x_0=b^{L-1}$.
-\end{proposition}
+Indeed, if $x_0, x_1, \dots, x_k \in U_b(L)$ satisfy $x_j = T_b(x_{j-1})$ for $1 \le j \le k$, write $a(x) = d_{L-1}(x) \ge 1$ and $z(x) = d_0(x) \ge 0$. Because no carry leaves position $L - 1$, $a(x_j) \le b - 1$ forces $a(x_{j-1}) + z(x_{j-1}) \le b - 1$, so no carry occurs at position $0$ either; thus $a(x_j) = a(x_{j-1}) + z(x_{j-1}) + c_{L-1}^{(j)}$ with $c_{L-1}^{(j)} \ge 0$ and $z(x_j) = a(x_{j-1}) + z(x_{j-1})$. By induction, $a(x_j), z(x_j) \ge 2^{j-1}$ for all $j \ge 1$, so $2^{k-1} \le a(x_k) \le b - 1$, giving $k \le \lfloor \log_2(b - 1) \rfloor + 1$.
 
-\begin{proof}
-Let $x_0, x_1, \dots, x_k \in U_b(L)$ satisfy $x_j = T_b(x_{j-1})$ for $1 \le j \le k$. For any $x \in U_b(L)$, let $a(x) = d_{L-1}(x) \ge 1$ be its most significant digit and $z(x) = d_0(x) \ge 0$ be its least significant digit. Since $x_j = x_{j-1} + \operatorname{rev}_b(x_{j-1})$ preserves length, we have:
-\begin{enumerate}
-\item $a(x_j) \ge a(x_{j-1}) + z(x_{j-1})$ and $z(x_j) \equiv a(x_{j-1}) + z(x_{j-1}) \pmod{b}$; in fact, since no carry leaves position $L - 1$, $a(x_j) \le b - 1$ forces $a(x_{j-1}) + z(x_{j-1}) \le b - 1$, so \emph{no carry occurs at position $0$ either}!
-\item The two outer digits therefore satisfy
-\[
-a(x_j) = a(x_{j-1}) + z(x_{j-1}) + c_{L-1}^{(j)}, \qquad z(x_j) = a(x_{j-1}) + z(x_{j-1}),
-\]
-with $c_{L-1}^{(j)} \ge 0$. Since $a(x_0) \ge 1$ and $z(x_0) \ge 0$, we obtain by induction:
-\begin{itemize}
-\item For $j = 1$: $a(x_1) \ge 1 = 2^0$ and $z(x_1) \ge 1 = 2^0$.
-\item For $j \ge 2$: $a(x_j) \ge a(x_{j-1}) + z(x_{j-1}) \ge 2^{j-2} + 2^{j-2} = 2^{j-1}$, and $z(x_j) \ge 2^{j-1}$.
-\end{itemize}
-\end{enumerate}
-Since $x_k \in U_b(L)$ requires $a(x_k) \le b - 1$, we obtain $2^{k-1} \le b - 1$, i.e., $k \le \lfloor \log_2(b - 1) \rfloor + 1$.
-
-\textbf{Attainment.} Take $x_0 = b^{L-1}$ (digits $d_{L-1} = 1$, all other digits $0$). Then $x_1 = b^{L-1} + 1$ (digits $1, 0, \dots, 0, 1$), and inductively for every $1 \le j \le \lfloor \log_2(b-1) \rfloor + 1$, all interior digits remain $0$ while the two outer digits equal $2^{j-1} \le b - 1$ (producing zero carries anywhere). Hence $x_1, \dots, x_{k_{\max}} \in U_b(L)$, proving sharpness.
-\end{proof}
+Sharpness follows immediately from the trivial witness $x_0 = b^{L-1}$ (digits $1, 0, \dots, 0$), for which $x_j = 2^{j-1}(b^{L-1} + 1)$ has outer digits $2^{j-1} \le b - 1$ and zero interior digits for every $1 \le j \le \lfloor \log_2(b-1) \rfloor + 1$, producing no carries and keeping $x_1, \dots, x_{k_{\max}} \in U_b(L)$.
+\end{remark}
 
 \begin{example}[Binary witness]
 In base $b = 2$ with $L = 6$: $k_{\max}(2) = \lfloor \log_2 1 \rfloor + 1 = 1$. Starting at $x_0 = 2^5 = 100000_2$, we get $x_1 = 100001_2 \in U_2(6)$ (length preserved for $1$ step) and $x_2 = 100001_2 + 100001_2 = 1000010_2 \in U_2(7)$ (expands on step~$2$).
@@ -583,21 +583,15 @@ Can one read the digits of an odd-base overlap word locally to construct a compo
 The images are nested, so $\rho_{b,k}$ has a limit as $k\to\infty$. Its value and the rates for fixed $k\ge2$ are beyond this paper.
 
 \clearpage\phantomsection\addcontentsline{toc}{section}{References}
-\begin{thebibliography}{9}
-\bibitem{gris3} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum03.pdf}{\emph{Equivalent Versum Sequences}}, University of Arizona, article 3, revised 1999, especially p.~3.
-\bibitem{gris6} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum06.pdf}{\emph{Versum Numbers}}, University of Arizona, article 6, revised 1999, pp.~1--2.
-\bibitem{gris7} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum07.pdf}{\emph{Versum Predecessors}}, University of Arizona, article 7, revised 1999, pp.~1--4.
-\bibitem{gris8} R.~E.~Griswold, \href{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum08.pdf}{\emph{Versum Bimorphs}}, University of Arizona, article 8, December 1996, revised September 1999, p.~1.
-\bibitem{barker} A.~Gonz\'alez Lorenzo, \href{https://oeis.org/A190481}{\texttt{A190481}}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2011. Empirical generating function contributed by C.~Barker, March 20, 2017.
-\bibitem{dumitru} B.~Dumitru, \href{https://hexagonmath.org/2612.03293v1}{\emph{The inverse trees of reverse-and-add palindromes}}, Hexagon preprint 2612.03293v1, December 17, 2026, Theorem~3 and Section~3.
-\bibitem{rss} A.~Rajasekaran, J.~Shallit and T.~Smith, \href{https://doi.org/10.4230/LIPIcs.STACS.2018.54}{Sums of palindromes: an approach via automata}, \emph{LIPIcs} \textbf{96} (2018), article 54, 1--12.
-\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}. The linked entries below identify the comparison sequences used here.
-\begin{itemize}
-\item The decimal operation \href{https://oeis.org/A056964}{\texttt{A056964}}, image \href{https://oeis.org/A067030}{\texttt{A067030}}, complement \href{https://oeis.org/A067031}{\texttt{A067031}}, and prescribed multiplicities \href{https://oeis.org/A071266}{\texttt{A071266}}.
-\item The composition sequence \href{https://oeis.org/A060945}{\texttt{A060945}} has series $1/(1-x-x^2-x^4)$. The related recurrence \href{https://oeis.org/A181532}{\texttt{A181532}} has the limiting ratio \href{https://oeis.org/A109134}{\texttt{A109134}}.
-\item With $D(t)=1-2t-3t^2-t^3$, compare the candle-tree series $1/((1-t)D(t))$ in \href{https://oeis.org/A097472}{\texttt{A097472}} and the sequence with series $1/D(t)$ in \href{https://oeis.org/A218836}{\texttt{A218836}}.
-\end{itemize}
-
+\begin{thebibliography}{9}\footnotesize
+\bibitem{dumitru} B.~Dumitru, The inverse trees of reverse-and-add palindromes, {\it Hexagon} preprint {\tt 2612.03293v1} (2026), Theorem~3 and Section~3, available at \url{https://hexagonmath.org/2612.03293v1}.
+\bibitem{barker} A.~Gonz\'alez Lorenzo, Sequence {\tt A190481}, in {\it The On-Line Encyclopedia of Integer Sequences}, 2011; empirical generating function contributed by C.~Barker, 2017, available at \url{https://oeis.org/A190481}.
+\bibitem{gris3} R.~E.~Griswold, Equivalent versum sequences, University of Arizona, article~3, revised 1999, p.~3, available at \url{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum03.pdf}.
+\bibitem{gris6} R.~E.~Griswold, Versum numbers, University of Arizona, article~6, revised 1999, pp.~1--2, available at \url{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum06.pdf}.
+\bibitem{gris7} R.~E.~Griswold, Versum predecessors, University of Arizona, article~7, revised 1999, pp.~1--4, available at \url{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum07.pdf}.
+\bibitem{gris8} R.~E.~Griswold, Versum bimorphs, University of Arizona, article~8, 1996, revised 1999, p.~1, available at \url{https://www2.cs.arizona.edu/icon/oddsends/versum/Versum08.pdf}.
+\bibitem{oeis} OEIS Foundation Inc., {\it The On-Line Encyclopedia of Integer Sequences}, available at \url{https://oeis.org} (entries {\tt A056964}, {\tt A060945}, {\tt A067030}, {\tt A067031}, {\tt A097472}, and {\tt A218836}; with $D(t)=1-2t-3t^2-t^3$, {\tt A060945} has series $1/(1-x-x^2-x^4)$, {\tt A097472} has series $1/((1-t)D(t))$, and {\tt A218836} has series $1/D(t)$).
+\bibitem{rss} A.~Rajasekaran, J.~Shallit, and T.~Smith, Sums of palindromes: an approach via automata, {\it LIPIcs. Leibniz Int. Proc. Inform.} {\bf 96} (2018), Art.~54, 1--12, available at \url{https://doi.org/10.4230/LIPIcs.STACS.2018.54}.
 \end{thebibliography}
 
 \input{appendices_generated.tex}
